@@ -111,6 +111,18 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
 .vac .btn{align-self:flex-start;padding:10px 18px;border-radius:8px;margin-top:6px}
 #noResults{text-align:center;padding:40px;color:var(--muted)}
 
+/* Full-post modal */
+#postModal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px}
+#postModal[hidden]{display:none}
+#postModalBox{max-width:660px;width:100%;max-height:82vh;overflow-y:auto}
+#postModalBox h3{font-size:1.15rem;margin-bottom:4px}
+#postModalBox h4{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--fg);font-family:"Space Grotesk",sans-serif;margin:18px 0 6px}
+#postModalBox p{font-size:.9rem;line-height:1.55}
+#postModalBox p b{color:var(--fg)}
+.modal-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.tag-btn{cursor:pointer;font-family:"Space Grotesk",sans-serif}
+.tag-btn:hover{color:var(--fg);border-color:#52525b}
+
 /* Steps */
 .step-num{width:52px;height:52px;border-radius:50%;border:2px solid var(--c);color:var(--c);display:flex;align-items:center;justify-content:center;font-weight:900;margin-bottom:18px;transition:background .25s,color .25s}
 .step-num:hover{background:var(--c);color:#09090b}
