@@ -123,11 +123,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
 .tag-btn{cursor:pointer;font-family:"Space Grotesk",sans-serif}
 .tag-btn:hover{color:var(--fg);border-color:#52525b}
 
-/* Gmail button */
-.btn-gmail{background:#fff;color:#202124;border:1px solid #dadce0;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-.btn-gmail:hover{box-shadow:0 12px 26px rgba(0,0,0,.45);border-color:#fff;filter:none}
-.gmail-ic{width:17px;height:13px;flex:none}
-
 /* Steps */
 .step-num{width:52px;height:52px;border-radius:50%;border:2px solid var(--c);color:var(--c);display:flex;align-items:center;justify-content:center;font-weight:900;margin-bottom:18px;transition:background .25s,color .25s}
 .step-num:hover{background:var(--c);color:#09090b}
