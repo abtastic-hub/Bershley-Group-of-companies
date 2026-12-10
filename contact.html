@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>Request CV Delivery | Bershley Group</title>
+  <meta name="description" content="Request teacher CV delivery for R150 per CV. Fill in the form and WhatsApp opens with your details ready to send. We reply within 24 hours." />
+  <meta name="keywords" content="teacher cv delivery, teacher vacancies south africa, teaching posts, cv delivery to schools, teacher jobs, educator vacancies, foundation phase vacancies, fet teacher posts, sgb posts, teacher cv writing, bershley group" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Bershley Group" />
+  <meta property="og:title" content="Request CV Delivery | Bershley Group" />
+  <meta property="og:description" content="Fill in the form and WhatsApp opens with your details ready to send." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_ZA" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg style="display:none"><symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol></svg>
+
+<header id="header">
+  <div class="container nav">
+    <a href="index.html" class="logo">Bershley<span>.</span> <span style="color:var(--muted);font-weight:600;font-size:.85rem">Teachers</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="delivery.html">CV Delivery</a>
+      <a href="vacancies.html">Vacancies</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="schools.html">For Schools</a>
+      <a href="contact.html" class="btn btn-light" style="color:var(--bg);letter-spacing:.08em">Get Started</a>
+    </nav>
+  </div>
+</header>
+
+<section class="first" id="contact">
+  <div class="container" style="max-width:860px">
+    <div class="bar" style="background:var(--green)"></div>
+    <h2>Request CV <span class="grad">Delivery.</span></h2>
+    <p class="lead" style="margin-bottom:40px">Fill this in and WhatsApp will open with your details ready to send. We usually reply within 24 hours.</p>
+
+    <form id="requestForm">
+      <div class="row">
+        <div class="field"><label>Full name *</label><input id="fName" required placeholder="Your full name"></div>
+        <div class="field"><label>WhatsApp number *</label><input id="fPhone" type="tel" required placeholder="+27 &hellip;"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Phase *</label>
+          <select id="fPhase" required>
+            <option value="">Select phase&hellip;</option>
+            <option>Foundation Phase (Gr R&ndash;3)</option>
+            <option>Intermediate Phase (Gr 4&ndash;6)</option>
+            <option>Senior Phase (Gr 7&ndash;9)</option>
+            <option>FET Phase (Gr 10&ndash;12)</option>
+          </select></div>
+        <div class="field"><label>Service *</label>
+          <select id="fPackage" required>
+            <option value="">Select service&hellip;</option>
+            <option>CV Delivery &ndash; R150 per CV</option>
+            <option>CV Delivery + CV Rewrite &ndash; R300</option>
+            <option>Vacancy alerts only (R50/month)</option>
+            <option>Not sure &mdash; advise me</option>
+          </select></div>
+      </div>
+      <div class="field"><label>Subjects you teach</label><input id="fSubjects" placeholder="e.g. Mathematics, Physical Sciences"></div>
+      <div class="field"><label>Preferred areas / schools</label><textarea id="fAreas" rows="3" placeholder="e.g. Pretoria, Durban, Polokwane&hellip;"></textarea></div>
+      <button type="submit" class="btn btn-wa"><svg class="wa-icon"><use href="#wa"/></svg>Send via WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+
+<footer>
+  <div class="container foot">
+    <div>
+      <div class="logo" style="color:var(--fg)">Bershley<span>.</span> <span style="color:var(--muted);font-weight:600;font-size:.85rem">Teachers</span></div>
+      <p style="margin-top:8px">Teacher CV Delivery &amp; Vacancies &middot; South Africa</p>
+    </div>
+    <div class="foot-links">
+      <p><a href="index.html">Home</a> &middot; <a href="delivery.html">CV Delivery</a> &middot; <a href="vacancies.html">Vacancies</a></p>
+      <p><a href="how-it-works.html">How It Works</a> &middot; <a href="schools.html">For Schools</a> &middot; <a href="contact.html">Contact</a></p>
+    </div>
+    <div>
+      <p><a href="mailto:info@bershleygroup.online">info@bershleygroup.online</a></p>
+      <p style="margin-top:6px"><a data-wa="Hi, I'd like more info on teacher CV delivery.">+27 66 555 8793</a></p>
+    </div>
+    <p style="width:100%;margin-top:20px">&copy; <span id="yr"></span> Bershley Group. All rights reserved.</p>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="Hi, I'd like more info on teacher CV delivery and vacancies." aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+<script src="site.js"></script>
+<script>
+  document.getElementById("requestForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const g = id => document.getElementById(id).value.trim();
+    const msg = [
+      "Hi Bershley Group, I'd like to request teacher CV delivery (R150 per CV).",
+      `Name: ${g("fName")}`, `Phone: ${g("fPhone")}`, `Phase: ${g("fPhase")}`,
+      `Service: ${g("fPackage")}`,
+      g("fSubjects") && `Subjects: ${g("fSubjects")}`,
+      g("fAreas") && `Preferred areas/schools: ${g("fAreas")}`
+    ].filter(Boolean).join("\n");
+    window.open(waLink(msg), "_blank");
+  });
+</script>
+</body>
+</html>
