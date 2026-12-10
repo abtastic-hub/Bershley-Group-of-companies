@@ -104,9 +104,11 @@
       <div class="card vac">
         <div class="vac-top"><h3>${v.title}</h3></div>
         <p class="muted tech">${v.school} · ${v.area}</p>
-        <div class="vac-meta"><span class="tag">${v.phase || "Phase not stated"}</span>${v.type ? `<span class="tag">${v.type}</span>` : ""}${v.email ? `<a class="tag" href="mailto:${v.email}" rel="noopener">&#9993; Apply by email</a>` : `<span class="tag">&#127979; Hand delivery</span>`}${v.url ? `<button class="tag tag-btn" data-id="${v.url}" type="button">Full post \u2197</button>` : ""}</div>
+        <div class="vac-meta"><span class="tag">${v.phase || "Phase not stated"}</span>${v.type ? `<span class="tag">${v.type}</span>` : ""}${v.email ? "" : `<span class="tag">&#127979; Hand delivery</span>`}${v.url ? `<button class="tag tag-btn" data-id="${v.url}" type="button">Full post \u2197</button>` : ""}</div>
         <span class="closing">${v.closing ? `Closes: ${fmt(v.closing)}` : "Closing date not stated"}</span>
-        ${v.email ? "" : `<a class="btn btn-wa" target="_blank" rel="noopener"
+        ${v.email
+        ? `<a class="btn btn-wa" href="mailto:${v.email}?subject=${encodeURIComponent("Application: " + v.title)}">&#9993; Apply by email</a>`
+        : `<a class="btn btn-wa" target="_blank" rel="noopener"
            href="${waLink(`Hi, I'd like to apply for the "${v.title}" post at ${v.school} (${v.area}). This post is not applied online. Please hand-deliver my CV (R150 per CV).`)}">
            <svg class="wa-icon"><use href="#wa"/></svg>Apply via us</a>`}
       </div>`).join("");
