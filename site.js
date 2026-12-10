@@ -11,11 +11,18 @@ document.querySelectorAll("[data-wa]").forEach(el => {
 const header = document.getElementById("header");
 addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 50));
 
-// Mobile menu
+// Mobile hamburger menu — single source of truth for open/close behaviour
 const nav = document.getElementById("navLinks");
 const menuBtn = document.getElementById("menuBtn");
-if (menuBtn) menuBtn.onclick = () => nav.classList.toggle("open");
-nav.querySelectorAll("a").forEach(a => a.onclick = () => nav.classList.remove("open"));
+function setMenu(open){
+  nav.classList.toggle("open", open);
+  document.body.classList.toggle("menu-open", open);
+  if (menuBtn) menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+}
+if (menuBtn) menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) setMenu(false); });
+window.addEventListener("resize", () => { if (window.innerWidth > 820) setMenu(false); });
 
 // Footer year
 const yr = document.getElementById("yr");
