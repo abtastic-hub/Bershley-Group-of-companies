@@ -5,15 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="favicon.png">
 
-  <title>Bershley Group | Teacher CV Delivery & Teacher Vacancies — Mthatha, Eastern Cape</title>
+  <title>Bershley Group | Teacher CV Delivery & Teacher Vacancies — South Africa</title>
   <meta name="description" content="Teacher CV delivery to schools across South Africa, plus up-to-date teacher vacancies. Professional CV formatting, hand delivery and proof of delivery. R150 per CV." />
-  <meta name="keywords" content="teacher cv delivery, teacher vacancies eastern cape, teaching posts mthatha, cv delivery to schools, teacher jobs mthatha, educator vacancies, foundation phase vacancies, fet teacher posts, sgb posts, teacher cv writing, bershley group" />
+  <meta name="keywords" content="teacher cv delivery, teacher vacancies south africa, teaching posts, cv delivery to schools, teacher jobs, educator vacancies, foundation phase vacancies, fet teacher posts, sgb posts, teacher cv writing, bershley group" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="Bershley Group" />
-  <meta name="geo.region" content="ZA-EC" />
-  <meta name="geo.placename" content="Mthatha, Eastern Cape, South Africa" />
-  <meta name="geo.position" content="-31.5897;28.7843" />
-  <meta name="ICBM" content="-31.5897, 28.7843" />
   <meta property="og:title" content="Teacher CV Delivery & Teacher Vacancies — Bershley Group" />
   <meta property="og:description" content="We deliver your teaching CV to schools across South Africa for R150 per CV and keep you updated on teacher vacancies." />
   <meta property="og:type" content="website" />
@@ -25,10 +21,9 @@
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Bershley Group — Teacher CV Delivery",
-    "description": "Teacher CV delivery to schools across South Africa and teacher vacancy listings in Mthatha, Eastern Cape. R150 per CV.",
-    "address": { "@type": "PostalAddress", "addressLocality": "Mthatha", "addressRegion": "Eastern Cape", "addressCountry": "ZA" },
-    "geo": { "@type": "GeoCoordinates", "latitude": -31.5897, "longitude": 28.7843 },
-    "telephone": "+27672594726",
+    "description": "Teacher CV delivery to schools across South Africa and teacher vacancy listings. R150 per CV.",
+    "address": { "@type": "PostalAddress", "addressCountry": "ZA" },
+    "telephone": "+27665558793",
     "email": "info@bershleygroup.online",
     "priceRange": "R150 per CV",
     "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "17:00" }
@@ -41,12 +36,21 @@
 
   <style>
     :root{
-      --bg:#09090b; --card:#0f0f13; --border:#1c1c24; --fg:#fafafa; --muted:#a1a1aa;
+      --bg:#09090b; --card:#0f0f13; --card-2:#131319; --border:#1c1c24; --fg:#fafafa; --muted:#a1a1aa;
       --blue:#3D4DB7; --green:#2A9A3C; --yellow:#F5C417; --orange:#E87B30; --red:#D93B30; --wa:#25D366;
+      --grad-green:linear-gradient(135deg,#2A9A3C 0%,#4CC95A 100%);
+      --grad-blue:linear-gradient(135deg,#3D4DB7 0%,#7B8CFF 100%);
+      --grad-red:linear-gradient(135deg,#D93B30 0%,#F2705F 100%);
+      --shadow-lg:0 24px 50px -12px rgba(0,0,0,.55);
     }
     *{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth}
-    body{background:var(--bg);color:var(--fg);font-family:"Outfit",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    body{background:radial-gradient(1200px 600px at 85% -10%,rgba(61,77,183,.13),transparent 60%),radial-gradient(900px 500px at -5% 110%,rgba(42,154,60,.10),transparent 60%),var(--bg);color:var(--fg);font-family:"Outfit",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    ::selection{background:rgba(42,154,60,.35)}
+    ::-webkit-scrollbar{width:10px}
+    ::-webkit-scrollbar-thumb{background:#26262e;border-radius:5px}
+    ::-webkit-scrollbar-thumb:hover{background:#3f3f46}
+    ::-webkit-scrollbar-track{background:var(--bg)}
     a{color:inherit;text-decoration:none}
     .tech{font-family:"Space Grotesk",sans-serif}
     .container{max-width:1200px;margin:0 auto;padding:0 24px}
@@ -57,22 +61,32 @@
     h3{font-weight:700;font-size:1.25rem;margin-bottom:8px}
     p.lead{color:var(--muted);font-family:"Space Grotesk",sans-serif;font-size:1.15rem;max-width:640px;line-height:1.6}
     .muted{color:var(--muted)}
-    .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:999px;font-weight:700;font-size:.9rem;font-family:"Space Grotesk",sans-serif;border:none;cursor:pointer;transition:opacity .2s,transform .2s}
-    .btn:hover{opacity:.85}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:999px;font-weight:700;font-size:.9rem;font-family:"Space Grotesk",sans-serif;border:none;cursor:pointer;color:#fff;transition:transform .2s,box-shadow .2s,filter .2s;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.45);filter:brightness(1.06)}
+    .btn:active{transform:translateY(0)}
     .btn-light{background:var(--fg);color:var(--bg)}
-    .btn-outline{border:1px solid var(--border);background:transparent;color:var(--fg)}
-    .btn-wa{background:var(--wa);color:#fff}
+    .btn-light:hover{box-shadow:0 12px 30px rgba(255,255,255,.14)}
+    .btn-outline{border:1px solid var(--border);background:rgba(255,255,255,.02);color:var(--fg)}
+    .btn-outline:hover{border-color:#3f3f46;background:rgba(255,255,255,.05);box-shadow:none}
+    .btn-wa{background:linear-gradient(135deg,#2BDD6E,#1CA84E);color:#fff;box-shadow:0 4px 18px rgba(37,211,102,.25)}
+    .btn-wa:hover{box-shadow:0 12px 30px rgba(37,211,102,.4)}
+    .btn-green{background:var(--grad-green)}
+    .btn-blue{background:var(--grad-blue)}
+    .btn-red{background:var(--grad-red)}
     .wa-icon{width:16px;height:16px;fill:currentColor}
 
     /* Header */
     header{position:fixed;top:0;left:0;right:0;z-index:50;padding:20px 0;transition:all .3s}
-    header.scrolled{background:rgba(9,9,11,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 0}
+    header.scrolled{background:rgba(9,9,11,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
     .nav{display:flex;align-items:center;justify-content:space-between}
     .logo{font-weight:900;font-size:1.3rem;letter-spacing:-.01em}
     .logo span{color:var(--red)}
     .nav-links{display:flex;gap:32px;align-items:center}
     .nav-links a{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
     .nav-links a:hover{color:var(--fg)}
+    .nav-links a:not(.btn){position:relative}
+    .nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;border-radius:2px;background:var(--grad-green);transition:width .25s}
+    .nav-links a:not(.btn):hover::after{width:100%}
     .menu-btn{display:none;background:none;border:none;color:var(--fg);font-size:1.6rem;cursor:pointer}
     @media(max-width:820px){
       .nav-links{display:none;position:fixed;inset:0;background:var(--bg);flex-direction:column;justify-content:center;gap:28px}
@@ -83,35 +97,41 @@
 
     /* Hero */
     .hero{min-height:100vh;display:flex;align-items:center;border-top:none;position:relative;overflow:hidden;padding-top:140px}
-    .glow{position:absolute;border-radius:50%;filter:blur(130px);opacity:.18;pointer-events:none}
-    .badge{display:inline-flex;align-items:center;gap:10px;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
+    .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 35%,transparent 75%);mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 35%,transparent 75%);pointer-events:none}
+    .glow{position:absolute;border-radius:50%;filter:blur(130px);opacity:.18;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+    @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(50px,-35px) scale(1.15)}}
+    .badge{display:inline-flex;align-items:center;gap:10px;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:28px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.03);backdrop-filter:blur(6px)}
     .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(42,154,60,.7);animation:pulse 2s infinite}
     @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(42,154,60,0)}100%{box-shadow:0 0 0 0 rgba(42,154,60,0)}}
     .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
     .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:56px;max-width:820px}
-    .stat{background:rgba(15,15,19,.6);border:1px solid var(--border);border-radius:12px;padding:16px}
+    .stat{background:rgba(15,15,19,.7);border:1px solid var(--border);border-radius:14px;padding:18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .25s,transform .25s}
+    .stat:hover{border-color:#3f3f46;transform:translateY(-2px)}
     .stat b{display:block;font-size:1.5rem;font-weight:900}
 
     /* Cards / grid */
     .grid{display:grid;gap:24px}
     .g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
     .g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;position:relative;overflow:hidden;transition:border-color .2s}
-    .card:hover{border-color:#52525b}
-    .price{font-size:2.2rem;font-weight:900;margin:10px 0 18px}
+    .card{background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--border);border-radius:16px;padding:28px;position:relative;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s}
+    .card::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);pointer-events:none}
+    .card:hover{border-color:#3f3f46;transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+    .price{font-size:2.4rem;font-weight:900;margin:10px 0 18px;letter-spacing:-.02em}
     .card ul{list-style:none;margin-bottom:24px;flex:1}
     .card li{font-family:"Space Grotesk",sans-serif;font-size:.9rem;color:var(--muted);padding:6px 0 6px 18px;position:relative}
     .card li:before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:var(--c,var(--green))}
     .plan{display:flex;flex-direction:column}
     .plan .btn{justify-content:center;width:100%;border-radius:8px;color:#fff}
-    .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--border);color:var(--muted);font-family:"Space Grotesk",sans-serif}
+    .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--border);color:var(--muted);font-family:"Space Grotesk",sans-serif;background:rgba(255,255,255,.03)}
+    a.tag{transition:color .2s,border-color .2s}
+    a.tag:hover{color:var(--fg);border-color:#52525b}
     .popular{position:absolute;top:18px;right:18px;background:var(--yellow);color:#000;font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:999px}
 
     /* Vacancies */
     .filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:36px 0 24px}
     @media(max-width:700px){.filters{grid-template-columns:1fr}}
     input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;color:var(--fg);font-family:"Space Grotesk",sans-serif;font-size:.95rem}
-    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green)}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(42,154,60,.15)}
     .vac{display:flex;flex-direction:column;gap:10px}
     .vac-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
     .vac-meta{display:flex;flex-wrap:wrap;gap:8px}
@@ -120,7 +140,8 @@
     #noResults{display:none;text-align:center;padding:40px;color:var(--muted)}
 
     /* Steps */
-    .step-num{width:52px;height:52px;border-radius:50%;border:2px solid var(--c);color:var(--c);display:flex;align-items:center;justify-content:center;font-weight:900;margin-bottom:18px}
+    .step-num{width:52px;height:52px;border-radius:50%;border:2px solid var(--c);color:var(--c);display:flex;align-items:center;justify-content:center;font-weight:900;margin-bottom:18px;transition:background .25s,color .25s}
+    .step-num:hover{background:var(--c);color:#09090b}
 
     /* Form */
     form .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -131,11 +152,23 @@
     footer{border-top:1px solid var(--border);padding:48px 0;font-family:"Space Grotesk",sans-serif;font-size:.85rem;color:var(--muted)}
     .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
 
-    .wa-float{position:fixed;bottom:24px;right:24px;width:58px;height:58px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:40}
+    .wa-float{position:fixed;bottom:24px;right:24px;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#2BDD6E,#1CA84E);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:40;transition:transform .2s}
+    .wa-float:hover{transform:scale(1.08)}
+    .wa-float::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(37,211,102,.5);animation:waPulse 2.4s ease-out infinite}
+    @keyframes waPulse{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.45);opacity:0}}
     .wa-float svg{width:28px;height:28px;fill:#fff}
 
     .reveal{opacity:0;transform:translateY(24px);transition:all .7s ease}
     .reveal.in{opacity:1;transform:none}
+
+    /* Modern extras */
+    .grad{background:var(--grad-green);-webkit-background-clip:text;background-clip:text;color:transparent}
+    footer a{transition:color .2s}
+    footer a:hover{color:var(--fg)}
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      .reveal{opacity:1;transform:none}
+    }
   </style>
 </head>
 <body>
@@ -162,8 +195,8 @@
   <div class="glow" style="width:40vw;height:40vw;background:var(--blue);top:10%;left:0"></div>
   <div class="glow" style="width:30vw;height:30vw;background:var(--green);bottom:5%;right:5%"></div>
   <div class="container" style="position:relative;z-index:2">
-    <div class="badge tech"><span class="dot"></span>Mthatha · Eastern Cape · South Africa</div>
-    <h1>Your CV.<br><span style="color:var(--green)">In every school.</span><br>Your next post.</h1>
+    <div class="badge tech"><span class="dot"></span>Delivering to schools across South Africa</div>
+    <h1>Your CV.<br><span class="grad">In every school.</span><br>Your next post.</h1>
     <p class="lead" style="margin-top:28px">We print, package and hand-deliver your teaching CV to schools anywhere in South Africa for just R150 per CV, and we keep you updated on new teacher vacancies. Save on travel and time, and get your application in front of more schools.</p>
     <div class="hero-actions">
       <a href="#delivery" class="btn btn-light">Get Your CV Delivered →</a>
@@ -197,7 +230,7 @@
           <li>Photo proof of delivery</li>
           <li>Delivery list sent via WhatsApp</li>
         </ul>
-        <a class="btn" style="background:var(--green)" data-wa="Hi, I'd like CV delivery at R150 per CV.">
+        <a class="btn btn-green" data-wa="Hi, I'd like CV delivery at R150 per CV.">
           <svg class="wa-icon"><use href="#wa"/></svg>Book on WhatsApp</a>
       </div>
 
@@ -211,7 +244,7 @@
           <li>Matched to your phase & subjects</li>
           <li>Photo proof of delivery</li>
         </ul>
-        <a class="btn" style="background:var(--blue)" data-wa="Hi, I'd like CV delivery with a CV rewrite (R300 total).">
+        <a class="btn btn-blue" data-wa="Hi, I'd like CV delivery with a CV rewrite (R300 total).">
           <svg class="wa-icon"><use href="#wa"/></svg>Book on WhatsApp</a>
       </div>
 
@@ -224,7 +257,7 @@
           <li>Apply via us for any post</li>
           <li>Cancel anytime</li>
         </ul>
-        <a class="btn" style="background:var(--red)" data-wa="Hi, I'd like vacancy alerts for R50/month.">
+        <a class="btn btn-red" data-wa="Hi, I'd like vacancy alerts for R50/month.">
           <svg class="wa-icon"><use href="#wa"/></svg>Book on WhatsApp</a>
       </div>
     </div>
@@ -251,6 +284,7 @@
         <option value="">All phases</option>
         <option>Foundation Phase</option>
         <option>Intermediate Phase</option>
+        <option>Intermediate and Senior Phase</option>
         <option>Senior Phase</option>
         <option>FET Phase</option>
       </select>
@@ -337,7 +371,7 @@
           </select></div>
       </div>
       <div class="field"><label>Subjects you teach</label><input id="fSubjects" placeholder="e.g. Mathematics, Physical Sciences"></div>
-      <div class="field"><label>Preferred areas / schools</label><textarea id="fAreas" rows="3" placeholder="e.g. Mthatha town, Ngcobo, Libode…"></textarea></div>
+      <div class="field"><label>Preferred areas / schools</label><textarea id="fAreas" rows="3" placeholder="e.g. Pretoria, Durban, Polokwane…"></textarea></div>
       <button type="submit" class="btn btn-wa"><svg class="wa-icon"><use href="#wa"/></svg>Send via WhatsApp</button>
     </form>
   </div>
@@ -347,11 +381,11 @@
   <div class="container foot">
     <div>
       <div class="logo" style="color:var(--fg)">Bershley<span>.</span></div>
-      <p style="margin-top:8px">Teacher CV Delivery & Vacancies · Mthatha, Eastern Cape</p>
+      <p style="margin-top:8px">Teacher CV Delivery & Vacancies · South Africa</p>
     </div>
     <div>
       <p><a href="mailto:info@bershleygroup.online">info@bershleygroup.online</a></p>
-      <p style="margin-top:6px"><a data-wa="Hi, I'd like more info on teacher CV delivery.">+27 67 259 4726</a></p>
+      <p style="margin-top:6px"><a data-wa="Hi, I'd like more info on teacher CV delivery.">+27 66 555 8793</a></p>
     </div>
     <p style="width:100%;margin-top:20px">© <span id="yr"></span> Bershley Group. All rights reserved.</p>
   </div>
@@ -360,24 +394,97 @@
 <a class="wa-float" data-wa="Hi, I'd like more info on teacher CV delivery and vacancies." aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
 
 <script>
-  const WA = "27672594726";
+  const WA = "27665558793";
   const waLink = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
 
-  // ====== EDIT YOUR VACANCIES HERE ======
-  // Replace these sample posts with real ones. Add/remove objects as needed.
+  // ====== VACANCIES ======
+  // 73 posts sourced from edupstairs.org/teaching-posts on 10 Dec 2026.
+  // Expired posts (past closing date) are hidden automatically below.
+  // Add your own with the same fields; "url" and "closing" are optional.
   const vacancies = [
-    { title:"Mathematics Educator", school:"Sample High School", area:"Mthatha", phase:"FET Phase", type:"SGB Post", closing:"2027-01-15" },
-    { title:"Foundation Phase Educator (isiXhosa HL)", school:"Sample Primary School", area:"Ngcobo", phase:"Foundation Phase", type:"Temporary", closing:"2027-01-10" },
-    { title:"Natural Sciences & Technology", school:"Sample Junior Secondary", area:"Libode", phase:"Senior Phase", type:"Permanent", closing:"2027-01-20" },
-    { title:"English FAL Educator", school:"Sample Primary School", area:"Mqanduli", phase:"Intermediate Phase", type:"SGB Post", closing:"2027-01-12" },
-    { title:"Physical Sciences Educator", school:"Sample Comprehensive School", area:"Mthatha", phase:"FET Phase", type:"Temporary", closing:"2027-01-18" },
-    { title:"Grade R Practitioner", school:"Sample Pre-Primary", area:"Tsolo", phase:"Foundation Phase", type:"SGB Post", closing:"2027-01-08" }
+    { title:"All subjects (Grade 4-6)", school:"Heatherdale Primary School", area:"Western Cape", phase:"Intermediate Phase", type:"Temporary", closing:"2026-12-10", url:"https://www.edupstairs.org/teaching-posts/65437/" },
+    { title:"English FAL and Social Sciences (Grade 4-7)", school:"Dzamba Primary School", area:"Limpopo", phase:"Intermediate and Senior Phase", type:"Temporary", closing:"2026-12-10", url:"https://www.edupstairs.org/teaching-posts/65410/" },
+    { title:"Post 1 Afrikaans FAL (Grade 7-9) Post 2 Mathematics (Grade 8-12) Post 3 Tourism (Grade 10-12) Post 4 Geography (Grade 10-12)", school:"Lighthouse Christian College Brits", area:"North West", phase:"FET Phase", type:"Permanent", closing:"2026-12-10", url:"https://www.edupstairs.org/teaching-posts/65388/" },
+    { title:"Geography (Grade 10-12)", school:"Hamptons High", area:"KwaZulu-Natal", phase:"FET Phase", type:"Permanent", closing:"2026-12-10", url:"https://www.edupstairs.org/teaching-posts/65330/" },
+    { title:"Mathematical Literacy (Grade 10-12)", school:"Hamptons High", area:"KwaZulu-Natal", phase:"FET Phase", type:"Permanent", closing:"2026-12-10", url:"https://www.edupstairs.org/teaching-posts/65329/" },
+    { title:"Mathematics, English and Life Skills (Grade R)", school:"Windmill Park Primary School", area:"Gauteng", phase:"Foundation Phase", type:"Permanent", closing:"2026-12-10", url:"https://www.edupstairs.org/teaching-posts/65323/" },
+    { title:"Social Sciences and History (Grade 8-12)", school:"Boksburg High School", area:"Gauteng", phase:"FET Phase", type:"Permanent", closing:"2026-12-10", url:"https://www.edupstairs.org/teaching-posts/65316/" },
+    { title:"Mathematical Literacy (Grade 10-12)", school:"Sunward Park High School", area:"Gauteng", phase:"FET Phase", type:"Permanent", closing:"2026-12-10", url:"https://www.edupstairs.org/teaching-posts/65314/" },
+    { title:"Afrikaans (Grade 10-12)", school:"Hamptons High", area:"KwaZulu-Natal", phase:"FET Phase", type:"Permanent", closing:"2026-12-10", url:"https://www.edupstairs.org/teaching-posts/65265/" },
+    { title:"Mathematics (Grade 10-12)", school:"Hamptons High", area:"KwaZulu-Natal", phase:"FET Phase", type:"Permanent", closing:"2026-12-10", url:"https://www.edupstairs.org/teaching-posts/65264/" },
+    { title:"Physical Science (Grade 10-12)", school:"Hamptons High", area:"KwaZulu-Natal", phase:"FET Phase", type:"Permanent", closing:"2026-12-10", url:"https://www.edupstairs.org/teaching-posts/65263/" },
+    { title:"Afrikaans FAL, English HL, Mathematics and Life Skills (Grade 3)", school:"Groblersdal Academy", area:"Limpopo", phase:"Foundation Phase", type:"", closing:"2026-12-10", url:"https://www.edupstairs.org/teaching-posts/65041/" },
+    { title:"Economics, Accounting and Business Studies (Grade 10-12) EMS (Grade 8-9)", school:"Groblersdal Academy", area:"Limpopo", phase:"FET Phase", type:"Permanent", closing:"2026-12-10", url:"https://www.edupstairs.org/teaching-posts/65039/" },
+    { title:"Life Sciences (Grade 10-12) Technology (Grade 8-9) Robotics (Grade 8)", school:"Groblersdal Academy", area:"Limpopo", phase:"FET Phase", type:"Permanent", closing:"2026-12-10", url:"https://www.edupstairs.org/teaching-posts/65034/" },
+    { title:"English, Mathematics, Natural Sciences and Technology (Grade 4-7)", school:"Cresca Primary School", area:"Western Cape", phase:"Intermediate and Senior Phase", type:"Permanent", closing:"2026-12-10", url:"https://www.edupstairs.org/teaching-posts/64931/" },
+    { title:"Mathematics (Grade 6-7) Natural Sciences (Grade 4) English (Grade 4-6) Life Orientation (Grade 7)", school:"Mahlwareng Primary School", area:"Limpopo", phase:"Intermediate and Senior Phase", type:"Temporary", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/65493/" },
+    { title:"English and Sepedi (Grade 4-7) EMS (Grade 7)", school:"Mahlwareng Primary School", area:"Limpopo", phase:"Intermediate and Senior Phase", type:"Temporary", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/65491/" },
+    { title:"Post 1 History and English (Grade 8-12) Post 2 Mathematics and Physical Sciences (Grade 8-12) Post 3 English and Life Orientation (Grade 8-12) Post 4-Secondment…", school:"Masibambisane High School", area:"Western Cape", phase:"FET Phase", type:"Permanent", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/65487/" },
+    { title:"Mathematics and IsiXhosa (Grade 4-7)", school:"Bongolethu Public Primary School", area:"Western Cape", phase:"Intermediate and Senior Phase", type:"Permanent", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/65485/" },
+    { title:"Post 1 Afrikaans and English (Grade R-3) Post 2-Intersen Phase Afrikaans FAL (Grade 4-7) Post 3-Intersen Phase Natural Sciences and Technology (Grade 4-6) Post 4-Senior/…", school:"Orel Private Academy", area:"Northern Cape", phase:"Foundation Phase", type:"Permanent", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/65475/" },
+    { title:"English HL (Grade 8-12)", school:"Carlerton Jones High School", area:"Gauteng", phase:"FET Phase", type:"Permanent", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/65435/" },
+    { title:"English FAL (Grade 10-12)", school:"Gobetsen Secondary School", area:"Limpopo", phase:"FET Phase", type:"Substitute Post", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/65431/" },
+    { title:"Mathematics (Grade 6-7) Natural Sciences and Technology (Grade-6)", school:"Mashiyane Primary School", area:"Limpopo", phase:"Intermediate and Senior Phase", type:"Permanent", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/65424/" },
+    { title:"Post 1 English HL, Afrikaans FAL, Mathematics and Life Skills (Grade 1) Post 2 English HL, Afrikaans FAL, Mathematics and Life Skills (Grade 3)", school:"Kruitberg Primary School", area:"Free State", phase:"Foundation Phase", type:"Permanent", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/65407/" },
+    { title:"All subjects (Grade R-3)", school:"Berseba Primary School", area:"North West", phase:"Foundation Phase", type:"Permanent", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/65406/" },
+    { title:"Mathematics, Natural Sciences and Technology (Grade 4-6)", school:"Berseba Primary School", area:"North West", phase:"Intermediate Phase", type:"Substitute Post", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/65403/" },
+    { title:"Siswati, English, Mathematics and Life Skills (Grade R-3)", school:"Buhle Primary School", area:"Mpumalanga", phase:"Foundation Phase", type:"Temporary", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/65384/" },
+    { title:"Afrikaans (Grade 10-12)", school:"New Horizon College", area:"Free State", phase:"FET Phase", type:"Permanent", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/65338/" },
+    { title:"Mathematics (Grade 8-12)", school:"Generation Schools", area:"Gauteng", phase:"FET Phase", type:"Permanent", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/65266/" },
+    { title:"Grade R teacher", school:"Cresco Preschool", area:"Gauteng", phase:"Foundation Phase", type:"Permanent", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/65252/" },
+    { title:"Post 1 Mathematics, English HL, Life Skills and Afrikaans (Grade 1) Post 2-Intermediate and Senior Phase Mathematics and Social Sciences (Grade 4) Social Sciences (Grade…", school:"Living Water Christian School", area:"North West", phase:"Foundation Phase", type:"Permanent", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/65210/" },
+    { title:"Post 1 Grade R Teacher Post 2 Grade 1 Teacher", school:"Al Huda Muslim School", area:"North West", phase:"Foundation Phase", type:"Permanent", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/65166/" },
+    { title:"Engineering Graphics and Design and Technology (Grade 10-12)", school:"Rising Stars Academy", area:"Western Cape", phase:"FET Phase", type:"Permanent", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/65091/" },
+    { title:"Mathematics (Grade 9-11)", school:"Apex High School", area:"Western Cape", phase:"FET Phase", type:"Permanent", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/65087/" },
+    { title:"Business Studies (Grades 10–12)", school:"Apex High School in Eerste River", area:"Western Cape", phase:"FET Phase", type:"Permanent", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/65031/" },
+    { title:"Life Science and Natural Sciences (Grade 8-12)", school:"Khulani High School", area:"Western Cape", phase:"FET Phase", type:"Temporary", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/64966/" },
+    { title:"Post 1 IsiXhosa HL (Grade 10-12) Post 2 History (Afrikaans)(Grade 10-12) Post 3 Mathematics (Afrikaans)(Grade 8-9) Post 4 Mathematical Literacy (English)(Grade 10-12)", school:"Jeffreys Bay Comprehensive High School", area:"Eastern Cape", phase:"FET Phase", type:"Permanent", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/64926/" },
+    { title:"Mathematics, Natural Sciences, Technology, Languages and Social Sciences (Grade 4-6)", school:"EASTC Technical School", area:"Limpopo", phase:"Intermediate Phase", type:"Permanent", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/64901/" },
+    { title:"All subjects (Grade R-3)", school:"EASTC Technical School", area:"Limpopo", phase:"Foundation Phase", type:"Permanent", closing:"2026-12-11", url:"https://www.edupstairs.org/teaching-posts/64899/" },
+    { title:"Afrikaans FAL (Grade 4-7)", school:"Llandudno Primary School", area:"Western Cape", phase:"Intermediate and Senior Phase", type:"Permanent", closing:"2026-12-13", url:"https://www.edupstairs.org/teaching-posts/65415/" },
+    { title:"All subjects (Grade R)", school:"Botlehadi Primary School", area:"Free State", phase:"Foundation Phase", type:"Permanent", closing:"2026-12-14", url:"https://www.edupstairs.org/teaching-posts/65457/" },
+    { title:"English (Grade 4-6) Social Sciences (Grade 5) Natural Sciences and Technology (Grade 4)", school:"St Marks Community School", area:"Eastern Cape", phase:"Intermediate Phase", type:"Permanent", closing:"2026-12-14", url:"https://www.edupstairs.org/teaching-posts/65380/" },
+    { title:"Sesotho, English and Social Sciences (Grade 4-6)", school:"WD Oliphant Primary School", area:"Gauteng", phase:"Intermediate Phase", type:"Permanent", closing:"2026-12-14", url:"https://www.edupstairs.org/teaching-posts/65310/" },
+    { title:"Mathematics (Grade 9-11) Physical Sciences (Grade 10-11)", school:"The Ark Christian School", area:"Western Cape", phase:"FET Phase", type:"Permanent", closing:"2026-12-14", url:"https://www.edupstairs.org/teaching-posts/65260/" },
+    { title:"Mathematics (Grade 4-7)", school:"The Ark Christian School", area:"Western Cape", phase:"Intermediate and Senior Phase", type:"Permanent", closing:"2026-12-14", url:"https://www.edupstairs.org/teaching-posts/65259/" },
+    { title:"EMS (Grade 7-9) Business Studies and Life Orientation (Grade 10-12)", school:"The Ark Christian School", area:"Western Cape", phase:"FET Phase", type:"Permanent", closing:"2026-12-14", url:"https://www.edupstairs.org/teaching-posts/65257/" },
+    { title:"English HL and Afrikaans FAL (Grade R-3)", school:"Platinum Village Primary", area:"North West", phase:"Foundation Phase", type:"Temporary", closing:"2026-12-14", url:"https://www.edupstairs.org/teaching-posts/65192/" },
+    { title:"Sesotho, English and Social Sciences (Grade 4-6)", school:"WD Oliphant Primary School", area:"Gauteng", phase:"Intermediate Phase", type:"Permanent", closing:"2026-12-14", url:"https://www.edupstairs.org/teaching-posts/65164/" },
+    { title:"English HL (Grade 8-10)", school:"Levubu High School", area:"Limpopo", phase:"FET Phase", type:"Temporary", closing:"2026-12-15", url:"https://www.edupstairs.org/teaching-posts/65438/" },
+    { title:"Accounting (Grade 10-12) EMS (Grade 8-9)", school:"Daliwonga Secondary School", area:"Gauteng", phase:"FET Phase", type:"Permanent", closing:"2026-12-15", url:"https://www.edupstairs.org/teaching-posts/65399/" },
+    { title:"Geography (Grade 10-12) Social Sciences (Grade 8-9)", school:"St Anne&#039;s Secondary School", area:"North West", phase:"FET Phase", type:"Temporary", closing:"2026-12-15", url:"https://www.edupstairs.org/teaching-posts/65302/" },
+    { title:"IsiZulu and Geography (Grade 8-9)", school:"Pinnacle College", area:"Gauteng", phase:"FET Phase", type:"Permanent", closing:"2026-12-15", url:"https://www.edupstairs.org/teaching-posts/65209/" },
+    { title:"Senior Phase Teacher (Grade 8-9)", school:"Willow Tree Academy", area:"North West", phase:"FET Phase", type:"Permanent", closing:"2026-12-15", url:"https://www.edupstairs.org/teaching-posts/64493/" },
+    { title:"All subjects (Grade 4)", school:"Kammaland College", area:"KwaZulu-Natal", phase:"Intermediate Phase", type:"Permanent", closing:"2026-12-16", url:"https://www.edupstairs.org/teaching-posts/65393/" },
+    { title:"Post 1 IsiZulu FAL (Grade 8-9) Post 2 IsiZulu FAL (Grade 10-12) Post 3 Afrikaans FAL (Grade 8-12) Post 4 History (Grade 8-12) Post 5…", school:"Hillview Secondary School", area:"KwaZulu-Natal", phase:"FET Phase", type:"Permanent", closing:"2026-12-18", url:"https://www.edupstairs.org/teaching-posts/65453/" },
+    { title:"Mathematics and Physical Sciences (Grade 10-12)", school:"Mojagedi Secondary School", area:"North West", phase:"FET Phase", type:"Temporary", closing:"2026-12-20", url:"https://www.edupstairs.org/teaching-posts/65422/" },
+    { title:"Post 1 English FAL and Life Orientation (Grade 10-12) Post 2 Engineering Graphics and Design, Mechanical Technology (Grade 10-12) Post 3-Substitute Geography and Life Orientation…", school:"Rorobhani Secondary School", area:"Mpumalanga", phase:"FET Phase", type:"Permanent", closing:"2026-12-31", url:"https://www.edupstairs.org/teaching-posts/65458/" },
+    { title:"Post 1- Student Teacher Foundation Phase Post 2- Student Teacher Intermediate and Senior Phase", school:"Kommetjie Primary School", area:"Western Cape", phase:"Foundation Phase", type:"Permanent", closing:"2027-01-03", url:"https://www.edupstairs.org/teaching-posts/65418/" },
+    { title:"Music Teacher (Piano)", school:"Rustenburg Girls’ Junior School", area:"Western Cape", phase:"FET Phase", type:"Permanent", closing:"2027-01-04", url:"https://www.edupstairs.org/teaching-posts/65473/" },
+    { title:"Post 1 Mathematics (Grade 8-12) Post 2 Economics and Business Studies (Grade 10-12)", school:"Welkom-Gimnasium", area:"Free State", phase:"FET Phase", type:"Permanent", closing:"2027-01-04", url:"https://www.edupstairs.org/teaching-posts/65428/" },
+    { title:"Post 1 Economics and Management Sciences (Grade 8-9) Post 2 Physical Sciences (Grade 10-12) Post 3 Afrikaans (Grade 9-10) Post 4 Mathematics (Grade 8-9) Post…", school:"Al-Azhar Institute of Cape Town", area:"Western Cape", phase:"FET Phase", type:"Permanent", closing:"2027-01-04", url:"https://www.edupstairs.org/teaching-posts/65174/" },
+    { title:"Intermediate or Senior Phase Teacher", school:"Rustenburg Girls’ Junior School", area:"Western Cape", phase:"Intermediate and Senior Phase", type:"Permanent", closing:"2027-01-05", url:"https://www.edupstairs.org/teaching-posts/65466/" },
+    { title:"Mathematics (Grade 8-12) Natural Sciences (Grade 8-9) Life Sciences (Grade 10-12)", school:"Richem Secondary School", area:"KwaZulu-Natal", phase:"FET Phase", type:"Permanent", closing:"2027-01-06", url:"https://www.edupstairs.org/teaching-posts/65395/" },
+    { title:"Post 11 Sepedi HL, English FAL and Mathematics (Grade 4-6) Post 12 English FAL, Mathematics and Life Skills/ Life Orientation (Grade 4-6)", school:"Sedibeng Special School", area:"Limpopo", phase:"Intermediate Phase", type:"Permanent", closing:"2027-01-08", url:"https://www.edupstairs.org/teaching-posts/65432/" },
+    { title:"Geography (Grade 8-11)", school:"Claremont High School", area:"Western Cape", phase:"FET Phase", type:"Substitute Post", closing:"2027-01-09", url:"https://www.edupstairs.org/teaching-posts/64956/" },
+    { title:"English FAL and Mathematics (Grade 8-12)", school:"Magale Secondary School", area:"Limpopo", phase:"FET Phase", type:"Substitute Post", closing:"2027-01-11", url:"https://www.edupstairs.org/teaching-posts/65483/" },
+    { title:"Food Production (LSEN)", school:"Gen Piet Joubert School", area:"Limpopo", phase:"Intermediate Phase", type:"Temporary", closing:"2027-01-11", url:"https://www.edupstairs.org/teaching-posts/65020/" },
+    { title:"Mathematics and Information Communication Technology", school:"Gen Piet Joubert School", area:"Limpopo", phase:"Intermediate Phase", type:"Temporary", closing:"2027-01-11", url:"https://www.edupstairs.org/teaching-posts/65018/" },
+    { title:"Mathematics (Grade 6-7) English FAL (Grade 6) Creative Arts (Grade 7)", school:"Matiki Mooketsi Primary School", area:"North West", phase:"Intermediate and Senior Phase", type:"Substitute Post", closing:"2027-01-13", url:"https://www.edupstairs.org/teaching-posts/65464/" },
+    { title:"English FAL and Life Orientation (Grade 8-12)", school:"Gerson-Ntjie Secondary School", area:"Limpopo", phase:"FET Phase", type:"Temporary", closing:"2027-01-13", url:"https://www.edupstairs.org/teaching-posts/65179/" },
+    { title:"History (Grade 10-12)", school:"Makgwahleng Secondary School", area:"Limpopo", phase:"FET Phase", type:"Permanent", closing:"2027-01-14", url:"https://www.edupstairs.org/teaching-posts/65177/" },
+    { title:"Post 22 Sepedi, Mathematics, English FAL and Life Skills (Grade R-3) Post 23 Sepedi, Mathematics, English FAL and Life Skills (Grade R-3)", school:"Jacob Langa Primary School", area:"Limpopo", phase:"Foundation Phase", type:"Permanent", closing:"2027-01-15", url:"https://www.edupstairs.org/teaching-posts/65480/" },
+    { title:"History and Geography Grade 10-12", school:"Nm Tsuene High School", area:"Gauteng", phase:"FET Phase", type:"Permanent", closing:"2027-05-27", url:"https://www.edupstairs.org/teaching-posts/47805/" },
   ];
-  // ======================================
+  // =======================
+
+  // Auto-hide expired vacancies (keeps them visible up to and including their closing date)
+  const today = new Date(); today.setHours(0,0,0,0);
+  const activeVacancies = vacancies.filter(v => !v.closing || new Date(v.closing + "T23:59:59") >= today);
 
   const list = document.getElementById("vacList");
   const areaSel = document.getElementById("area");
-  [...new Set(vacancies.map(v => v.area))].sort().forEach(a => areaSel.add(new Option(a, a)));
+  [...new Set(activeVacancies.map(v => v.area))].sort().forEach(a => areaSel.add(new Option(a, a)));
 
   function fmt(d){ return new Date(d).toLocaleDateString("en-ZA",{day:"numeric",month:"short",year:"numeric"}); }
 
@@ -385,7 +492,7 @@
     const q = document.getElementById("search").value.toLowerCase();
     const ph = document.getElementById("phase").value;
     const ar = areaSel.value;
-    const items = vacancies.filter(v =>
+    const items = activeVacancies.filter(v =>
       (!ph || v.phase === ph) && (!ar || v.area === ar) &&
       (!q || `${v.title} ${v.school} ${v.area}`.toLowerCase().includes(q))
     );
@@ -393,8 +500,8 @@
       <div class="card vac">
         <div class="vac-top"><h3>${v.title}</h3><span class="tag">${v.type}</span></div>
         <p class="muted tech">${v.school} · ${v.area}</p>
-        <div class="vac-meta"><span class="tag">${v.phase}</span></div>
-        <span class="closing">Closes: ${fmt(v.closing)}</span>
+        <div class="vac-meta"><span class="tag">${v.phase || "Phase not stated"}</span>${v.type ? `<span class="tag">${v.type}</span>` : ""}${v.url ? `<a class="tag" href="${v.url}" target="_blank" rel="noopener">Full post ↗</a>` : ""}</div>
+        <span class="closing">${v.closing ? `Closes: ${fmt(v.closing)}` : "Closing date not stated"}</span>
         <a class="btn btn-wa" target="_blank" rel="noopener"
            href="${waLink(`Hi, I'd like to apply for the "${v.title}" post at ${v.school} (${v.area}). Please deliver my CV (R150 per CV).`)}">
            <svg class="wa-icon"><use href="#wa"/></svg>Apply via us</a>
