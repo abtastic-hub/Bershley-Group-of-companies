@@ -109,7 +109,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
 .vac-meta{display:flex;flex-wrap:wrap;gap:8px}
 .closing{font-size:.8rem;color:var(--orange);font-family:"Space Grotesk",sans-serif}
 .vac .btn{align-self:flex-start;padding:10px 18px;border-radius:8px;margin-top:6px}
-#noResults{display:none;text-align:center;padding:40px;color:var(--muted)}
+#noResults{text-align:center;padding:40px;color:var(--muted)}
 
 /* Steps */
 .step-num{width:52px;height:52px;border-radius:50%;border:2px solid var(--c);color:var(--c);display:flex;align-items:center;justify-content:center;font-weight:900;margin-bottom:18px;transition:background .25s,color .25s}

@@ -110,7 +110,9 @@
            href="${waLink(`Hi, I'd like to apply for the "${v.title}" post at ${v.school} (${v.area}). Please deliver my CV (R150 per CV).`)}">
            <svg class="wa-icon"><use href="#wa"/></svg>Apply via us</a>
       </div>`).join("");
-    document.getElementById("noResults").style.display = items.length ? "none" : "block";
+    const nr = document.getElementById("noResults");
+    if (items.length) { nr.style.display = "none"; }
+    else { nr.style.display = "block"; nr.textContent = "No vacancies match your search. Message us for vacancy alerts."; }
   }
   ["search","phase","area"].forEach(id => document.getElementById(id).addEventListener("input", render));
   render();
