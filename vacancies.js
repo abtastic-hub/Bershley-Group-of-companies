@@ -235,6 +235,8 @@
 
   const areaSel = document.getElementById("area");
   [...new Set(activeVacancies.map(v => v.area))].sort().forEach(a => areaSel.add(new Option(a, a)));
+  const typeSel = document.getElementById("type");
+  [...new Set(activeVacancies.map(v => v.type).filter(Boolean))].sort().forEach(t => typeSel.add(new Option(t, t)));
 
   function fmt(d){ return new Date(d).toLocaleDateString("en-ZA",{day:"numeric",month:"short",year:"numeric"}); }
 
@@ -242,11 +244,17 @@
     const q = document.getElementById("search").value.toLowerCase();
     const ph = document.getElementById("phase").value;
     const ar = areaSel.value;
+    const ty = typeSel.value;
     const items = activeVacancies.filter(v =>
-      (!ph || v.phase === ph) && (!ar || v.area === ar) &&
+      (!ph || v.phase === ph) && (!ar || v.area === ar) && (!ty || v.type === ty) &&
       (!q || `${v.title} ${v.school} ${v.area} ${v.subject || ""}`.toLowerCase().includes(q))
     );
-    list.innerHTML = items.map(v => `
+    // Group by phase (in teaching order), each with a heading + count
+    const PHASES = ["Foundation Phase","Intermediate Phase","Intermediate and Senior Phase","Senior Phase","FET Phase","Phase not stated"];
+    const groups = {};
+    items.forEach(v => { const k = PHASES.includes(v.phase) ? v.phase : "Phase not stated"; (groups[k] = groups[k] || []).push(v); });
+    const order = PHASES.filter(p => groups[p]).concat(Object.keys(groups).filter(k => !PHASES.includes(k)));
+    const card = v => `
       <div class="card vac">
         <div class="vac-top"><h3>${v.title}</h3></div>
         <p class="muted tech">${v.school} · ${v.area}</p>
@@ -257,12 +265,15 @@
         : `<a class="btn btn-wa" target="_blank" rel="noopener"
            href="${waLink(`Hi, I'd like to apply for the "${v.title}" post at ${v.school} (${v.area}). This post is not applied online. Please hand-deliver my CV (R150 per CV).`)}">
            <svg class="wa-icon"><use href="#wa"/></svg>Apply via us</a>`}
-      </div>`).join("");
+      </div>`;
+    list.innerHTML = order.map(p => `
+      <h3 class="vac-cat tech">${p} <span class="muted">(${groups[p].length})</span></h3>
+      <div class="grid g3 vac-group">${groups[p].map(card).join("")}</div>`).join("");
     const nr = document.getElementById("noResults");
     if (items.length) { nr.style.display = "none"; }
     else { nr.style.display = "block"; nr.textContent = "No vacancies match your search. Message us for vacancy alerts."; }
   }
-  ["search","phase","area"].forEach(id => document.getElementById(id).addEventListener("input", render));
+  ["search","phase","area","type"].forEach(id => document.getElementById(id).addEventListener("input", render));
   render();
 
   // ====== FULL-POST MODAL ======
