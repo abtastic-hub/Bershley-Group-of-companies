@@ -7,7 +7,7 @@ const sysLight = matchMedia("(prefers-color-scheme: light)");
 function applyTheme(t){
   document.documentElement.dataset.theme = t;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", t === "light" ? "#f7f7f9" : "#09090b");
+  if (meta) meta.setAttribute("content", t === "light" ? "#f6f4ee" : "#09090b");
   const btn = document.getElementById("themeBtn");
   if (btn) btn.textContent = t === "light" ? "🌙" : "☀️";
 }
