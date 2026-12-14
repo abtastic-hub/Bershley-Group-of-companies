@@ -32,9 +32,18 @@ document.querySelectorAll("[data-wa]").forEach(el => {
   el.href = waLink(el.dataset.wa); el.target = "_blank"; el.rel = "noopener";
 });
 
-// Header
+// Header + scroll progress
 const header = document.getElementById("header");
-addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 50));
+const scrollBar = document.createElement("div");
+scrollBar.id = "scrollBar";
+document.body.appendChild(scrollBar);
+function onScroll(){
+  header.classList.toggle("scrolled", scrollY > 50);
+  const h = document.documentElement.scrollHeight - innerHeight;
+  scrollBar.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + "%";
+}
+addEventListener("scroll", onScroll, {passive:true});
+onScroll();
 
 // Mobile hamburger menu — single source of truth for open/close behaviour
 const nav = document.getElementById("navLinks");
@@ -56,6 +65,12 @@ if (yr) yr.textContent = new Date().getFullYear();
 // Scroll reveal — robust: elements are only hidden by JS, and always revealed even if the observer misbehaves
 const revealEls = [...document.querySelectorAll("section .card, section h2, .step-num, .stat")];
 revealEls.forEach(el => el.classList.add("reveal"));
+// Stagger: cards inside the same section cascade in one after another
+revealEls.forEach(el => {
+  const group = el.closest("section").querySelectorAll(".reveal");
+  const i = [...group].indexOf(el);
+  if (i > -1) el.style.transitionDelay = Math.min((i % 8) * 70, 490) + "ms";
+});
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }

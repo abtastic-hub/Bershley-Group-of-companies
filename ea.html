@@ -1,103 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Education Assistant Vacancies (EA &amp; School Assistant) — South Africa | Bershley Group</title>
-  <meta name="description" content="Education Assistant (EA), Teacher Assistant and General School Assistant vacancies in South Africa, updated every 6 hours. BEEI / SA Youth guidance included. Get your CV delivered or apply via WhatsApp." />
-  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>Education Assistant (EA) Vacancies — South Africa | Bershley Group</title>
+  <meta name="description" content="Education Assistant, Teacher Assistant and General School Assistant vacancies in South Africa, refreshed every 6 hours. Filter by type and area, view the full post, plus BEEI / SA Youth guidance." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Education Assistant (EA) Vacancies — Bershley Group" />
+  <meta property="og:description" content="EA and school assistant posts across South Africa, updated every 6 hours. Apply via us — we deliver your CV for R150." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_ZA" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <meta name="theme-color" content="#09090b" />
   <script>try{var t=localStorage.getItem("bershley-theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
-  <header id="header">
-    <div class="nav">
-      <a class="brand" href="index.html">Bershley<span class="dot">.</span> <span class="brand-sub">Teachers</span></a>
-      <nav class="nav-links" id="navLinks">
-        <a href="index.html">Home</a>
-        <a href="delivery.html">CV Delivery</a>
-        <a href="vacancies.html">Vacancies</a>
-        <a href="ea.html">EA Vacancies</a>
-        <a href="how-it-works.html">How It Works</a>
-        <a href="schools.html">For Schools</a>
-        <a class="btn" href="contact.html">Get Started</a>
-      </nav>
+
+<svg style="display:none"><symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol></svg>
+
+<header id="header">
+  <div class="container nav">
+    <a href="index.html" class="logo">Bershley<span>.</span> <span style="color:var(--muted);font-weight:600;font-size:.85rem">Teachers</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="delivery.html">CV Delivery</a>
+      <a href="vacancies.html">Vacancies</a>
+      <a href="ea.html" class="active">EA Vacancies</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="schools.html">For Schools</a>
+      <a href="contact.html" class="btn btn-light" style="color:var(--bg);letter-spacing:.08em">Get Started</a>
+    </nav>
     <button class="theme-btn" id="themeBtn" aria-label="Toggle light or dark theme" title="Toggle light / dark">&#9789;</button>
-      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">&#9776;</button>
-    </div>
-  </header>
-
-  <section class="hero" style="min-height:46vh">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-inner">
-      <span class="badge"><span class="dot"></span> EDUCATION ASSISTANT POSTS ACROSS SOUTH AFRICA</span>
-      <h1>EA <span class="grad-green">Vacancies.</span></h1>
-      <p>Education Assistant, Teacher Assistant and General School Assistant posts — refreshed every 6&nbsp;hours, plus guidance on the official BEEI intake.</p>
-      <div class="hero-cta">
-        <a class="btn" href="#ea">Browse EA Vacancies ↓</a>
-        <a class="btn btn-outline" href="https://sayouth.mobi/" target="_blank" rel="noopener">SA Youth (official EA intake) ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="ea">
-    <div class="wrap">
-      <span class="bar bar-green"></span>
-      <h2>Current EA &amp; school assistant posts</h2>
-      <div class="card" style="margin:18px 0 8px">
-        <p class="tech" style="margin:0 0 8px"><strong>Official BEEI intake:</strong> government Education Assistant posts are only applied for on <a href="https://sayouth.mobi/" target="_blank" rel="noopener">sayouth.mobi</a> (free, zero-rated). Register now so you can apply the moment a phase opens — windows are usually only 2&ndash;3 weeks. Hotline: 0800 72 72 72.</p>
-        <p class="tech muted" style="margin:0">We deliver your CV to schools anywhere in South Africa for <strong>R150 per CV</strong> — use <em>Apply via us</em> on any post and we'll get it there.</p>
-      </div>
-      <div class="filters">
-        <input id="eaSearch" placeholder="Search EA post, employer or area&hellip;" />
-        <select id="eaArea">
-          <option value="">All areas</option>
-        </select>
-      </div>
-
-      <div class="grid g3" id="eaList"></div>
-      <div id="noResults" class="tech">Loading EA vacancies&hellip;</div>
-      <noscript><p class="tech muted" style="text-align:center">Please enable JavaScript to see the EA vacancy list, or WhatsApp us for the latest posts.</p></noscript>
-
-      <p class="tech muted" style="margin-top:28px;font-size:.85rem">Posts sourced from public listings (Jooble, Adzuna) and refreshed every 6 hours. BEEI / government EA posts are only applied for on SA Youth. Always confirm details with the employer before applying.</p>
-    </div>
-  </section>
-
-  <!-- FULL POST MODAL -->
-  <div id="eaModal" hidden>
-    <div id="eaModalBox" class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
-        <span class="tag">Full post details</span>
-        <button id="eaModalClose" class="tag tag-btn" type="button">&#10005; Close</button>
-      </div>
-      <div id="eaModalBody" style="margin-top:16px"></div>
-    </div>
   </div>
+</header>
 
-  <footer>
-    <div class="wrap footer-grid">
-      <div>
-        <div class="brand">Bershley<span class="dot">.</span> <span class="brand-sub">Teachers</span></div>
-        <p class="tech muted" style="margin-top:10px">Teacher CV Delivery &amp; Vacancies · South Africa</p>
-      </div>
-      <div class="footer-links">
-        <a href="index.html">Home</a> · <a href="delivery.html">CV Delivery</a> · <a href="vacancies.html">Vacancies</a> · <a href="ea.html">EA Vacancies</a><br />
-        <a href="how-it-works.html">How It Works</a> · <a href="schools.html">For Schools</a> · <a href="contact.html">Contact</a>
-      </div>
-      <div>
-        <p class="tech" style="margin:0"><a href="mailto:info@bershleygroup.online">info@bershleygroup.online</a></p>
-        <p class="tech" style="margin:6px 0 0"><a href="https://wa.me/27665558793?text=Hi%2C%20I'd%20like%20more%20info%20on%20teacher%20CV%20delivery.">+27 66 555 8793</a></p>
-      </div>
+<section class="first" id="ea" style="background:var(--card)">
+  <div class="container">
+    <div class="bar" style="background:var(--accent)"></div>
+    <h2>Education Assistant Vacancies</h2>
+    <p class="lead">EA, Teacher Assistant and General School Assistant posts from Jooble, Adzuna, Indeed, ISASA and more — refreshed every 6 hours. Tap <b>Apply via us</b> and we'll deliver your CV.</p>
+
+    <div class="card" style="margin-top:32px">
+      <p class="tech" style="margin:0 0 8px"><b>Official BEEI intake:</b> government Education Assistant posts are only applied for on <a href="https://sayouth.mobi/" target="_blank" rel="noopener" style="color:var(--accent)">sayouth.mobi</a> (free, zero-rated data). Register now so you can apply the moment a phase opens — windows are usually only 2&ndash;3 weeks. Hotline: 0800 72 72 72.</p>
+      <p class="tech muted" style="margin:0">We deliver your CV to schools anywhere in South Africa for <b>R150 per CV</b> — use <i>Apply via us</i> on any post and we'll get it there.</p>
     </div>
-    <p class="tech muted" style="text-align:center;margin-top:24px">&copy; <span id="yr"></span> Bershley Group. All rights reserved.</p>
-  </footer>
 
-  <a class="wa-float" data-wa="Hi! I'd like more info on teacher CV delivery and vacancies." href="#" target="_blank" rel="noopener" aria-label="WhatsApp us">
-    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.4 15.4L2 22l4.8-1.6A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-2.9 1 1-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.1-.7l.4-.5c.1-.2.1-.3.2-.5v-.5c-.1-.2-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.2-.2-.3-.4-.4z"/></svg>
-  </a>
+    <div class="filters">
+      <input id="eaSearch" placeholder="Search EA post, employer or area&hellip;" />
+      <select id="eaType">
+        <option value="">All types</option>
+      </select>
+      <select id="eaArea">
+        <option value="">All areas</option>
+      </select>
+    </div>
 
-  <script src="site.js?v=4"></script>
-  <script src="ea_vacancies.js"></script>
+    <div class="grid g3" id="eaList"></div>
+    <div id="noResults" class="tech">Loading EA vacancies&hellip;</div>
+    <noscript><p class="tech muted" style="text-align:center">Please enable JavaScript to see the EA vacancy list, or WhatsApp us for the latest posts.</p></noscript>
+
+    <p class="tech muted" style="margin-top:28px;font-size:.85rem">Posts sourced from public listings (Jooble, Adzuna, Indeed, ISASA, Old School Ties) and refreshed every 6 hours. BEEI / government EA posts are only applied for on SA Youth. Always confirm details with the employer before applying.</p>
+  </div>
+</section>
+
+<!-- FULL POST MODAL -->
+<div id="eaModal" hidden>
+  <div id="eaModalBox" class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <span class="tag">Full post details</span>
+      <button id="eaModalClose" class="tag tag-btn" type="button">&#10005; Close</button>
+    </div>
+    <div id="eaModalBody" style="margin-top:16px"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="container foot">
+    <div>
+      <div class="logo" style="color:var(--fg)">Bershley<span>.</span> <span style="color:var(--muted);font-weight:600;font-size:.85rem">Teachers</span></div>
+      <p style="margin-top:8px">Teacher CV Delivery &amp; Vacancies &middot; South Africa</p>
+    </div>
+    <div class="foot-links">
+      <p><a href="index.html">Home</a> &middot; <a href="delivery.html">CV Delivery</a> &middot; <a href="vacancies.html">Vacancies</a> &middot; <a href="ea.html">EA Vacancies</a></p>
+      <p><a href="how-it-works.html">How It Works</a> &middot; <a href="schools.html">For Schools</a> &middot; <a href="contact.html">Contact</a></p>
+    </div>
+    <div>
+      <p><a href="mailto:info@bershleygroup.online">info@bershleygroup.online</a></p>
+      <p style="margin-top:6px"><a data-wa="Hi, I'd like more info on EA vacancies and CV delivery.">+27 66 555 8793</a></p>
+    </div>
+    <p style="width:100%;margin-top:20px">&copy; <span id="yr"></span> Bershley Group. All rights reserved.</p>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="Hi, I'd like more info on EA vacancies and CV delivery." aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+<script src="site.js?v=5"></script>
+<script src="ea_vacancies.js"></script>
 </body>
 </html>
