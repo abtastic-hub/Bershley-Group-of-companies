@@ -35,7 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <meta name="theme-color" content="#09090b" />
   <script>try{var t=localStorage.getItem("bershley-theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=7">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6682255909766373" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -64,12 +64,24 @@
   <div class="glow" style="width:40vw;height:40vw;background:var(--blue);top:10%;left:0"></div>
   <div class="glow" style="width:30vw;height:30vw;background:var(--green);bottom:5%;right:5%"></div>
   <div class="container" style="position:relative;z-index:2">
-    <div class="badge tech"><span class="dot"></span>Delivering to schools across South Africa</div>
-    <h1>Your CV.<br><span class="grad">In every school.</span><br>Your next post.</h1>
-    <p class="lead" style="margin-top:28px">We print, package and hand-deliver your teaching CV to schools anywhere in South Africa for just R150 per CV, and we keep you updated on new teacher vacancies. Save on travel and time, and get your application in front of more schools.</p>
-    <div class="hero-actions">
-      <a href="delivery.html" class="btn btn-light">Get Your CV Delivered &rarr;</a>
-      <a href="vacancies.html" class="btn btn-outline">Browse Vacancies</a>
+    <div class="hero-inner">
+      <div>
+        <div class="badge tech"><span class="dot"></span>Delivering to schools across South Africa</div>
+        <h1>Your CV.<br><span class="grad">In every school.</span><br>Your next post.</h1>
+        <p class="lead" style="margin-top:28px">We print, package and hand-deliver your teaching CV to schools anywhere in South Africa for just R150 per CV, and we keep you updated on new teacher vacancies. Save on travel and time, and get your application in front of more schools.</p>
+        <div class="hero-actions">
+          <a href="delivery.html" class="btn btn-light">Get Your CV Delivered &rarr;</a>
+          <a href="vacancies.html" class="btn btn-outline">Browse Vacancies</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-shot">
+          <img src="hero-teacher.jpg" alt="A teacher reading to her class in a bright classroom" width="900" height="600">
+          <div class="hero-chip chip-a tech"><span class="dot"></span>Delivered to 100s of schools</div>
+          <div class="hero-chip chip-b tech">R150 per CV · nationwide</div>
+          <div class="hero-chip chip-c tech">&#10003; Proof of delivery</div>
+        </div>
+      </div>
     </div>
     <div class="stats tech">
       <div class="stat"><b style="color:var(--green)">R150 / CV</b><span class="muted">Delivered anywhere in South Africa</span></div>
