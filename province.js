@@ -58,8 +58,8 @@
   const nl2br = s => (s || "").replace(/\n/g, "<br>");
   const esc = s => (s || "");
   function openPost(v){
-    document.getElementById("postModalTitle").textContent = v.title;
     document.getElementById("postModalBody").innerHTML = `
+      <h3>${v.title}</h3>
       <p class="muted tech" style="margin-bottom:4px">${v.school || "School not stated"} · ${v.area}</p>
       <div class="vac-meta" style="margin:10px 0">${v.subject ? `<span class="tag">${v.subject}</span>` : ""}<span class="tag">${v.phase || "Phase not stated"}</span>${v.type ? `<span class="tag">${v.type}</span>` : ""}<span class="closing">${v.closing ? `Closes: ${fmt(v.closing)}` : "Closing date not stated"}</span></div>
       ${v.overview ? `<h4>Vacancy overview</h4><p>${esc(v.overview)}</p>` : ""}
