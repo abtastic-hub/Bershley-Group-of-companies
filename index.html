@@ -33,7 +33,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <meta name="theme-color" content="#09090b" />
+  <script>try{var t=localStorage.getItem("bershley-theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -52,6 +54,7 @@
       <a href="schools.html">For Schools</a>
       <a href="contact.html" class="btn btn-light" style="color:var(--bg);letter-spacing:.08em">Get Started</a>
     </nav>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle light or dark theme" title="Toggle light / dark">&#9789;</button>
   </div>
 </header>
 
@@ -146,6 +149,6 @@
 </footer>
 
 <a class="wa-float" data-wa="Hi, I'd like more info on teacher CV delivery and vacancies." aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
-<script src="site.js?v=2"></script>
+<script src="site.js?v=3"></script>
 </body>
 </html>
