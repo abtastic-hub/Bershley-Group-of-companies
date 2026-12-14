@@ -10,7 +10,7 @@
   const waLink = t => `https://wa.me/${WANUM}?text=${encodeURIComponent(t)}`;
   const fmt = iso => { const d = new Date(iso + "T12:00:00"); return d.toLocaleDateString("en-ZA", {day:"numeric", month:"short", year:"numeric"}); };
   const today = new Date(); today.setHours(0,0,0,0);
-  const inProvince = v => (v.area || "").includes(PROVINCE) || (v.addr || "").includes(PROVINCE);
+  const inProvince = v => (window.provinceOf ? window.provinceOf(v) === PROVINCE : (v.area || "").includes(PROVINCE));
   const active = vacancies.filter(v => inProvince(v) && (!v.closing || new Date(v.closing + "T23:59:59") >= today));
 
   // Filters
@@ -52,6 +52,9 @@
   }
   [searchEl, phaseSel, typeSel].forEach(el => el.addEventListener("input", render));
   render();
+  // Keep the headline count honest as posts expire/arrive
+  var h1 = document.querySelector("section h1");
+  if (h1 && active.length) h1.innerHTML = h1.innerHTML.replace(/\d+[+]?/, String(active.length));
 
   // Full-post modal
   const modal = document.getElementById("postModal");
