@@ -67,6 +67,7 @@
       ${v.instr ? `<h4>How to apply</h4><p>${esc(v.instr)}</p>` : ""}
       ${v.contact ? `<h4>School contact details</h4><p>${esc(v.contact)}</p>` : ""}
       ${v.posts ? `<h4>Number of posts</h4><p>${esc(v.posts)}</p>` : ""}
+      </div>`;
     modal.hidden = false;
   }
   list.addEventListener("click", e => {

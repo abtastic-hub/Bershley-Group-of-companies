@@ -279,6 +279,7 @@ window.provinceOf = function(v){
       ${v.instr ? `<h4>How to apply</h4><p class="muted tech">${nl2br(v.instr)}</p>` : ""}
       ${v.addr ? `<p class="muted tech"><b>School address:</b> ${v.addr}</p>` : ""}
       ${v.contact ? `<h4>School contact details</h4><p class="muted tech">${nl2br(v.contact)}</p>` : ""}
+      </div>`;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
   }
