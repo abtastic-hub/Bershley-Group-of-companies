@@ -248,9 +248,6 @@ window.provinceOf = function(v){
         <p class="muted tech">${v.school} · ${v.area}</p>
         <div class="vac-meta">${v.subject ? `<span class="tag">${v.subject}</span>` : ""}<span class="tag">${v.phase || "Phase not stated"}</span>${v.type ? `<span class="tag">${v.type}</span>` : ""}${v.email ? "" : `<span class="tag">&#127979; Hand delivery</span>`}${v.url ? `<button class="tag tag-btn" data-id="${v.url}" type="button">Full post \u2197</button>` : ""}</div>
         <span class="closing">${v.closing ? `Closes: ${fmt(v.closing)}` : "Closing date not stated"}</span>
-        ${v.email
-        ? `<a class="btn btn-wa" href="mailto:${v.email}?subject=${encodeURIComponent("Application: " + v.title)}">&#9993; Apply by email</a>`
-        : ""}
       </div>`;
     list.innerHTML = order.map(p => `
       <h3 class="vac-cat tech">${p} <span class="muted">(${groups[p].length})</span></h3>
@@ -282,11 +279,6 @@ window.provinceOf = function(v){
       ${v.instr ? `<h4>How to apply</h4><p class="muted tech">${nl2br(v.instr)}</p>` : ""}
       ${v.addr ? `<p class="muted tech"><b>School address:</b> ${v.addr}</p>` : ""}
       ${v.contact ? `<h4>School contact details</h4><p class="muted tech">${nl2br(v.contact)}</p>` : ""}
-      <div class="modal-actions">
-        ${v.email
-          ? `<a class="btn btn-wa" href="mailto:${v.email}?subject=${encodeURIComponent("Application: " + v.title)}">&#9993; Apply by email</a>`
-          : ""}
-      </div>`;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
   }

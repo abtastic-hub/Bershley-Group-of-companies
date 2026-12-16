@@ -85,9 +85,6 @@ const eaVacancies = [
         ${v.instr ? `<h3 style="font-size:1rem">How to apply</h3><p class="tech">${nl2br(v.instr)}</p>` : ""}
         ${v.contact ? `<h3 style="font-size:1rem">Contacts</h3><p class="tech">${nl2br(v.contact)}</p>` : ""}
       </div>
-      <div class="modal-actions">
-        ${v.url ? `<a class="btn btn-outline" href="${v.url}" target="_blank" rel="noopener">Apply on the listing &#8599;</a>` : ""}
-      </div>`;
     modal.hidden = false;
   }
   function closePost(){ modal.hidden = true; }

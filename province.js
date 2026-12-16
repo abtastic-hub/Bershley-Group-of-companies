@@ -26,9 +26,6 @@
       <p class="muted tech">${v.school || "School not stated"} · ${v.area}</p>
       <div class="vac-meta">${v.subject ? `<span class="tag">${v.subject}</span>` : ""}<span class="tag">${v.phase || "Phase not stated"}</span>${v.type ? `<span class="tag">${v.type}</span>` : ""}${v.email ? "" : `<span class="tag">&#127979; Hand delivery</span>`}${v.url ? `<button class="tag tag-btn" data-id="${v.url}" type="button">Full post &#8597;</button>` : ""}</div>
       <span class="closing">${v.closing ? `Closes: ${fmt(v.closing)}` : "Closing date not stated"}</span>
-      ${v.email
-        ? `<a class="btn btn-wa" href="mailto:${v.email}?subject=${encodeURIComponent("Application: " + v.title)}">&#9993; Apply by email</a>`
-        : ""}
     </div>`;
   }
 
@@ -70,12 +67,6 @@
       ${v.instr ? `<h4>How to apply</h4><p>${esc(v.instr)}</p>` : ""}
       ${v.contact ? `<h4>School contact details</h4><p>${esc(v.contact)}</p>` : ""}
       ${v.posts ? `<h4>Number of posts</h4><p>${esc(v.posts)}</p>` : ""}
-      <div class="modal-actions">
-        ${v.email
-          ? `<a class="btn btn-wa" href="mailto:${v.email}?subject=${encodeURIComponent("Application: " + v.title)}">&#9993; Apply by email</a>`
-          : ""}
-        ${v.url ? `<a class="btn btn-outline" href="${v.url}" target="_blank" rel="noopener">Original listing &#8597;</a>` : ""}
-      </div>`;
     modal.hidden = false;
   }
   list.addEventListener("click", e => {
