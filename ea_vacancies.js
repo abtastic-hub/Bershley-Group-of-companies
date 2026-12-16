@@ -22,8 +22,6 @@ const eaVacancies = [
 (function(){
   // WhatsApp number (site.js already defines WA for static page elements; EA cards are
   // rendered after site.js runs, so we build the wa.me links ourselves right here)
-  const WANUM = "27665558793";
-  const waApply = v => `https://wa.me/${WANUM}?text=${encodeURIComponent(`Hi! I'd like to apply for the ${v.title} post at ${v.employer}. Please send me the application details.`)}`;
   const list = document.getElementById("eaList");
   const today = new Date();
   const todayStr = today.getFullYear() + "-" + String(today.getMonth()+1).padStart(2,"0") + "-" + String(today.getDate()).padStart(2,"0");
@@ -50,7 +48,6 @@ const eaVacancies = [
         <p class="muted tech">${v.employer} · ${v.area}</p>
         <div class="vac-meta">${v.subject ? `<span class="tag">${v.subject}</span>` : ""}<span class="tag">${v.type || "Type not stated"}</span>${v.salary ? `<span class="tag">${v.salary}</span>` : ""}${v.url ? `<button class="tag tag-btn" data-id="${v.url}" type="button">Full post &#8599;</button>` : ""}</div>
         <div class="vac-actions" style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
-          <a class="btn btn-wa" href="${waApply(v)}" target="_blank" rel="noopener">Apply via WhatsApp</a>
           <span class="closing tech">${v.closing ? `Closes: ${fmt(v.closing)}` : "Closing date not stated"}</span>
         </div>
       </div>`).join("") || "";
@@ -89,7 +86,6 @@ const eaVacancies = [
         ${v.contact ? `<h3 style="font-size:1rem">Contacts</h3><p class="tech">${nl2br(v.contact)}</p>` : ""}
       </div>
       <div class="modal-actions">
-        <a class="btn btn-wa" href="${waApply(v)}" target="_blank" rel="noopener">Apply via WhatsApp</a>
         ${v.url ? `<a class="btn btn-outline" href="${v.url}" target="_blank" rel="noopener">Apply on the listing &#8599;</a>` : ""}
       </div>`;
     modal.hidden = false;

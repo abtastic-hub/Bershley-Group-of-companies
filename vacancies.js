@@ -250,9 +250,7 @@ window.provinceOf = function(v){
         <span class="closing">${v.closing ? `Closes: ${fmt(v.closing)}` : "Closing date not stated"}</span>
         ${v.email
         ? `<a class="btn btn-wa" href="mailto:${v.email}?subject=${encodeURIComponent("Application: " + v.title)}">&#9993; Apply by email</a>`
-        : `<a class="btn btn-wa" target="_blank" rel="noopener"
-           href="${waLink(`Hi, I'd like to apply for the "${v.title}" post at ${v.school} (${v.area}). This post is not applied online. Please send me the application details.`)}">
-           <svg class="wa-icon"><use href="#wa"/></svg>Apply via WhatsApp</a>`}
+        : ""}
       </div>`;
     list.innerHTML = order.map(p => `
       <h3 class="vac-cat tech">${p} <span class="muted">(${groups[p].length})</span></h3>
@@ -287,7 +285,7 @@ window.provinceOf = function(v){
       <div class="modal-actions">
         ${v.email
           ? `<a class="btn btn-wa" href="mailto:${v.email}?subject=${encodeURIComponent("Application: " + v.title)}">&#9993; Apply by email</a>`
-          : `<a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(`Hi, I'd like to apply for the "${v.title}" post at ${v.school} (${v.area}). This post is not applied online. Please send me the application details.`)}"><svg class="wa-icon"><use href="#wa"/></svg>Apply via WhatsApp</a>`}
+          : ""}
       </div>`;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
