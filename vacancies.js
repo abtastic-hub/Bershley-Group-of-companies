@@ -777,6 +777,13 @@ window.provinceOf = function(v){
     const nr = document.getElementById("noResults");
     if (items.length) { nr.style.display = "none"; }
     else { nr.style.display = "block"; nr.textContent = "No vacancies match your search. Message us for vacancy alerts."; }
+    // live counters: total posts on the board + posts matching the current filter
+    try {
+      const tot = document.getElementById("vacTotal");
+      const shn = document.getElementById("shownStat");
+      if (tot) tot.textContent = activeVacancies.length.toLocaleString("en-ZA");
+      if (shn) shn.textContent = (q || ph || ar || ty) ? "(" + items.length.toLocaleString("en-ZA") + " shown)" : "";
+    } catch (e) {}
   }
   ["search","phase","area","type"].forEach(id => document.getElementById(id).addEventListener("input", render));
   render();
