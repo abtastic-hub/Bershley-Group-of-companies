@@ -79,3 +79,15 @@ if ("IntersectionObserver" in window) {
 }
 // Safety net: never leave content invisible — reveal everything shortly after load
 setTimeout(() => revealEls.forEach(el => el.classList.add("in")), 2500);
+
+// Live vacancy counter on the welcome page (counts entries without running the data file)
+(function () {
+  var el = document.getElementById("liveStat");
+  if (!el) return;
+  var tag = document.querySelector('script[src*="site.js"]');
+  var v = tag && tag.src.match(/v=(\d+)/) ? ("?v=" + tag.src.match(/v=(\d+)/)[1]) : "";
+  fetch("vacancies.js" + v).then(function (r) { return r.text(); }).then(function (t) {
+    var n = (t.match(/\{ title:"/g) || []).length;
+    if (n > 0) el.textContent = n.toLocaleString("en-ZA");
+  }).catch(function () {});
+})();
