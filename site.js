@@ -80,14 +80,20 @@ if ("IntersectionObserver" in window) {
 // Safety net: never leave content invisible — reveal everything shortly after load
 setTimeout(() => revealEls.forEach(el => el.classList.add("in")), 2500);
 
-// Live vacancy counter on the welcome page (counts entries without running the data file)
+// Live vacancy counter on the welcome page; match the vacancy pages' expiry rule.
 (function () {
   var el = document.getElementById("liveStat");
   if (!el) return;
   var tag = document.querySelector('script[src*="site.js"]');
   var v = tag && tag.src.match(/v=(\d+)/) ? ("?v=" + tag.src.match(/v=(\d+)/)[1]) : "";
   fetch("vacancies.js" + v).then(function (r) { return r.text(); }).then(function (t) {
-    var n = (t.match(/\{ title:"/g) || []).length;
+    var n = 0;
+    var today = new Date();
+    t.split(/\r?\n/).forEach(function (line) {
+      if (!/^\s*\{\s*title:\s*"/.test(line)) return;
+      var closing = line.match(/closing:"(\d{4}-\d{2}-\d{2})"/);
+      if (!closing || new Date(closing[1] + "T23:59:59") >= today) n++;
+    });
     if (n > 0) el.textContent = n.toLocaleString("en-ZA");
   }).catch(function () {});
 })();
