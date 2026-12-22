@@ -36,7 +36,8 @@ def graphql(api_key: str, query: str) -> dict:
     except urllib.error.URLError:
         raise RuntimeError("Buffer API could not be reached.") from None
     if result.get("errors"):
-        raise RuntimeError("Buffer API returned a GraphQL error.")
+        messages = [str(error.get("message", "Unknown GraphQL error")) for error in result["errors"]]
+        raise RuntimeError("Buffer API GraphQL error: " + "; ".join(messages))
     return result.get("data", {})
 
 
@@ -118,14 +119,18 @@ def main() -> int:
             "mutation { createPost(input: { text: " + gql_string(text) +
             ", channelId: " + gql_string(channel_id) +
             ", schedulingType: automatic, mode: addToQueue }) { "
-            "... on PostActionSuccess { post { id } } "
-            "... on MutationError { message } } }"
+            "... on PostActionSuccess { __typename post { id } } "
+            "... on MutationError { __typename message } } }"
         )
         try:
             result = graphql(api_key, mutation).get("createPost", {})
             post = result.get("post") or {}
             if not post.get("id"):
-                raise RuntimeError("Buffer did not confirm a queued post.")
+                message = result.get("message")
+                response_type = result.get("__typename", "unknown response type")
+                if message:
+                    raise RuntimeError(f"Buffer rejected the post ({response_type}): {message}")
+                raise RuntimeError(f"Buffer did not return a post ID ({response_type}).")
             state[day_key][channel_id] = post["id"]
             STATE_FILE.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
             print(f"Queued a Bershley post for {channel.get('name', channel_id)}.")
