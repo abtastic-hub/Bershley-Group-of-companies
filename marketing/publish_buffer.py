@@ -63,7 +63,7 @@ def build_post(listings: list[dict[str, str]], service: str, today: dt.date) -> 
             "WHEN EVERY OPPORTUNITY MATTERS.\n\n"
             "Picture a teacher staying late to prepare tomorrow’s lessons, then checking vacancies on the ride home and weighing every expense. "
             "Across town, a school is searching for the right person to support its learners.\n\n"
-            "With South Africa’s official unemployment rate at 33.7% in Q3 2026, finding a clear path to a genuine opportunity can feel heavy. "
+            "With South Africa’s official unemployment rate at 33.7% in Q3 2026 (Stats SA), finding a clear path to a genuine opportunity can feel heavy. "
             "Bershley brings education vacancies and application details together, helping schools share roles and educators find the information they need to apply.\n\n"
             "🏫 Hiring? Submit your vacancy: https://bershleygroup.online/schools.html\n"
             "📚 Looking for a role? Browse vacancies: https://bershleygroup.online/vacancies.html\n\n"
