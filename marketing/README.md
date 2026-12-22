@@ -50,7 +50,7 @@ Track weekly: qualified site sessions, vacancy detail opens, application-link cl
 
 ## Connections needed for hands-off publishing
 
-The content workflow can prepare material without credentials. Publishing requires the owner to connect each channel's business account/API, choose an email service, and connect WhatsApp Business messaging. Analytics access is needed for attribution and performance reports. Store credentials in the chosen platform's secret manager; never commit tokens to this repository.
+The GitHub workflow can prepare content without credentials. To publish text posts through Buffer, add the Buffer API key as a GitHub Actions secret named `BUFFER_API_KEY`. The publisher queues posts only to Facebook Pages and LinkedIn Pages. It skips personal LinkedIn profiles and X because they were not part of the selected business channel plan. Instagram, TikTok, and YouTube Shorts need a supported image or video asset before this text-only workflow can publish there. Email and WhatsApp still need separate opt-in-capable services. Store credentials in the service's secret manager; never commit tokens to this repository.
 
 ## First month cadence
 
