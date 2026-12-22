@@ -20,7 +20,7 @@ Grow qualified traffic to Bershley, bring schools and employers to the free vaca
 
 1. Read the vacancy files and discard posts whose stated closing date has passed. Keep links to original adverts.
 2. Select a balanced mix: fresh teacher roles, EA roles, a province or subject spotlight, and one school-facing message. Use an evergreen applicant tip when listings are stale or sparse.
-3. Create channel variants with a clear next step and a tracked link to the relevant Bershley page. Never invent a job, date, salary, employer, requirement, or hiring outcome.
+3. Create channel variants with a clear next step and a tracked link to the relevant Bershley page. All applicant-facing vacancy CTAs must land on Bershley first; do not link social/email/WhatsApp campaigns straight to an external job board. Never invent a job, date, salary, employer, requirement, or hiring outcome.
 4. Check titles, dates, source links, contact information, and privacy/consent requirements. Remove expired posts before publication.
 5. Publish through connected channel accounts. Until those are connected, save the package to `marketing/outbox/` for later use.
 6. Record the asset, source vacancy IDs/URLs, channel, published URL, and performance once analytics connections are available.

@@ -56,6 +56,12 @@ def markdown_escape(value: str) -> str:
     return " ".join(value.replace("|", "\\|").split())
 
 
+def bershley_vacancy_page(item: dict[str, str]) -> str:
+    if item.get("_source_file") == "ea_vacancies.js":
+        return "https://bershleygroup.online/ea.html"
+    return "https://bershleygroup.online/vacancies.html"
+
+
 def render(today: dt.date, listings: list[dict[str, str]]) -> str:
     picks = listings[:12]
     date_text = f"{today.day} {today.strftime('%B %Y')}"
@@ -77,15 +83,15 @@ def render(today: dt.date, listings: list[dict[str, str]]) -> str:
         for item in picks:
             employer = item.get("school") or item.get("employer") or "Employer not stated"
             area = item.get("area") or item.get("addr") or "Location not stated"
-            lines.append(f'- **{markdown_escape(item["title"])}** — {markdown_escape(employer)}; {markdown_escape(area)}; listed close {item["_close"]}. [Original advert]({item["url"]})')
-        lines += ["", "## Facebook", "", f"Looking for an education role? Bershley has {len(picks)} dated listing(s) in this roundup. Open each original advert for the requirements and application instructions, and confirm details with the employer.", ""]
-        lines += [f'- {markdown_escape(item["title"])} — {markdown_escape(item.get("school") or item.get("employer") or "Employer not stated")}; closes {item["_close"]}: {item["url"]}' for item in picks[:6]]
+            lines.append(f'- **{markdown_escape(item["title"])}** — {markdown_escape(employer)}; {markdown_escape(area)}; listed close {item["_close"]}. [View on Bershley]({bershley_vacancy_page(item)})')
+        lines += ["", "## Facebook", "", f"Looking for an education role? Bershley has {len(picks)} dated listing(s) in this roundup. Open each vacancy on Bershley for its details and application instructions, and confirm details with the employer.", ""]
+        lines += [f'- {markdown_escape(item["title"])} — {markdown_escape(item.get("school") or item.get("employer") or "Employer not stated")}; closes {item["_close"]}: {bershley_vacancy_page(item)}' for item in picks[:6]]
         featured_text = "; ".join(
             f"{markdown_escape(item['title'])} ({markdown_escape(item.get('school') or item.get('employer') or 'employer not stated')}, closes {item['_close']})"
             for item in picks[:3]
         )
-        lines += ["", "Browse all current posts: https://bershleygroup.online/vacancies.html", "", "## Instagram", "", f"Education roles listed on Bershley: {featured_text}. Open each original advert for requirements and application instructions, then confirm details with the employer. Browse more roles at bershleygroup.online/vacancies.html #TeacherJobs #EducationJobs #SouthAfricaJobs", ""]
-        lines += ["## Short-form video script", "", "**Opening:** Education roles listed to close soon — check the dates.  ", f"**Voice-over:** Current Bershley listings include {featured_text}. Open the original employer advert for requirements and how to apply. Confirm the deadline with the employer before applying.  ", "**End card:** Find current posts at bershleygroup.online/vacancies.html", ""]
+        lines += ["", "Browse all current posts: https://bershleygroup.online/vacancies.html", "", "## Instagram", "", f"Education roles listed on Bershley: {featured_text}. Tap through to Bershley's vacancy page for details and application instructions, and confirm the deadline with the employer. Browse more roles at bershleygroup.online/vacancies.html #TeacherJobs #EducationJobs #SouthAfricaJobs", ""]
+        lines += ["## Short-form video script", "", "**Opening:** Education roles listed to close soon — check the dates.  ", f"**Voice-over:** Current Bershley listings include {featured_text}. Visit Bershley's vacancy page for the full listing and application instructions. Confirm the deadline with the employer before applying.  ", "**End card:** Find current posts at bershleygroup.online/vacancies.html", ""]
     lines += [
         "## LinkedIn — school and employer acquisition",
         "",
@@ -95,15 +101,15 @@ def render(today: dt.date, listings: list[dict[str, str]]) -> str:
         "",
         "**Subject:** This week’s teaching and education support opportunities",
         "",
-        "Use the vacancy picks above for opted-in subscribers only. Keep the original advert links, recheck deadlines before sending, and include the email provider’s unsubscribe link.",
+        "Use the Bershley vacancy-page links above for opted-in subscribers only. Recheck deadlines before sending and include the email provider’s unsubscribe link.",
         "",
         "## Opt-in WhatsApp alert",
         "",
-        "Share the vacancy page with people who opted in to Bershley alerts. Include the direct advert link where practical and provide the configured STOP/opt-out instructions. Never send to non-subscribers.",
+        "Share the Bershley vacancy page with people who opted in to Bershley alerts and provide the configured STOP/opt-out instructions. Never send to non-subscribers.",
         "",
         "## Evergreen content fallback",
         "",
-        "Before applying, check the original advert for the required qualifications, documents, application method, and deadline. Confirm details with the employer and never pay a fee to apply through Bershley.",
+        "Before applying, check the Bershley vacancy listing for the required qualifications, documents, application method, and deadline. Confirm details with the employer and never pay a fee to apply through Bershley.",
         "",
         "## School conversion call to action",
         "",
