@@ -49,7 +49,7 @@ def eligible(channel: dict) -> bool:
     service = str(channel.get("service", "")).lower()
     kind = str(channel.get("type", "")).lower()
     if service == "facebook":
-        return kind in {"page", "facebook_page"}
+        return kind in {"page", "facebook_page", "group", "facebook_group"}
     if service == "linkedin":
         return kind in {"organization", "company", "page", "linkedin_page"}
     # Image/video assets are required for Instagram, TikTok, and Shorts. X was
@@ -102,7 +102,7 @@ def main() -> int:
     organization_id = organization["id"]
     channel_query = (
         "query { channels(input: { organizationId: " + gql_string(organization_id) +
-        " }) { id name displayName service type isQueuePaused } }"
+        " }) { id name displayName service type isQueuePaused hasActiveMemberDevice } }"
     )
     channels = graphql(api_key, channel_query).get("channels", [])
     listings = load_listings(today)
@@ -114,12 +114,22 @@ def main() -> int:
         if state[day_key].get(channel_id):
             print(f"Already queued for {channel.get('name', channel_id)} today; skipping duplicate.")
             continue
-        text = build_post(listings, str(channel.get("service", "")).lower(), today)
-        metadata = ", metadata: { facebook: { type: post } }" if str(channel.get("service", "")).lower() == "facebook" else ""
+        service = str(channel.get("service", "")).lower()
+        kind = str(channel.get("type", "")).lower()
+        is_facebook_group = service == "facebook" and kind in {"group", "facebook_group"}
+        if is_facebook_group and not channel.get("hasActiveMemberDevice"):
+            print(
+                f"Skipping Facebook group {channel.get('name', channel_id)}: "
+                "enable Buffer mobile notifications to schedule its reminder."
+            )
+            continue
+        text = build_post(listings, service, today)
+        metadata = ", metadata: { facebook: { type: post } }" if service == "facebook" else ""
+        scheduling_type = "notification" if is_facebook_group else "automatic"
         mutation = (
             "mutation { createPost(input: { text: " + gql_string(text) +
             ", channelId: " + gql_string(channel_id) +
-            ", schedulingType: automatic, mode: addToQueue" + metadata + " }) { "
+            f", schedulingType: {scheduling_type}, mode: addToQueue" + metadata + " }) { "
             "... on PostActionSuccess { __typename post { id } } "
             "... on MutationError { __typename message } } }"
         )
