@@ -115,10 +115,11 @@ def main() -> int:
             print(f"Already queued for {channel.get('name', channel_id)} today; skipping duplicate.")
             continue
         text = build_post(listings, str(channel.get("service", "")).lower(), today)
+        metadata = ", metadata: { facebook: { type: post } }" if str(channel.get("service", "")).lower() == "facebook" else ""
         mutation = (
             "mutation { createPost(input: { text: " + gql_string(text) +
             ", channelId: " + gql_string(channel_id) +
-            ", schedulingType: automatic, mode: addToQueue }) { "
+            ", schedulingType: automatic, mode: addToQueue" + metadata + " }) { "
             "... on PostActionSuccess { __typename post { id } } "
             "... on MutationError { __typename message } } }"
         )
