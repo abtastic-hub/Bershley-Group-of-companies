@@ -60,12 +60,14 @@ def eligible(channel: dict) -> bool:
 def build_post(listings: list[dict[str, str]], service: str, today: dt.date) -> str:
     if service == "linkedin":
         return (
-            "CONNECT YOUR SCHOOL WITH SOUTH AFRICAN EDUCATORS.\n\n"
-            "Bershley is a dedicated place for schools and education employers to share teaching and support vacancies, "
-            "and for educators to find opportunities with application details in one place.\n\n"
-            "🏫 Hiring? Submit your vacancy through Bershley: https://bershleygroup.online/schools.html\n"
-            "📚 Looking for your next role? Browse current vacancies: https://bershleygroup.online/vacancies.html\n\n"
-            "Bershley Group | South African education opportunities, all in one place."
+            "WHEN EVERY OPPORTUNITY MATTERS.\n\n"
+            "Picture a teacher staying late to prepare tomorrow’s lessons, then checking vacancies on the ride home and weighing every expense. "
+            "Across town, a school is searching for the right person to support its learners.\n\n"
+            "With South Africa’s official unemployment rate at 33.7% in Q3 2026, finding a clear path to a genuine opportunity can feel heavy. "
+            "Bershley brings education vacancies and application details together, helping schools share roles and educators find the information they need to apply.\n\n"
+            "🏫 Hiring? Submit your vacancy: https://bershleygroup.online/schools.html\n"
+            "📚 Looking for a role? Browse vacancies: https://bershleygroup.online/vacancies.html\n\n"
+            "Bershley Group | Helping South African education opportunities get found."
         )
     picks = select_featured_listings(listings)
     if picks:
