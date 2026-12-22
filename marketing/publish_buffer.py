@@ -11,7 +11,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from generate_package import ROOT, load_listings
+from generate_package import ROOT, load_listings, select_featured_listings
 
 API_URL = "https://api.buffer.com"
 STATE_FILE = ROOT / "marketing" / "published.json"
@@ -58,19 +58,31 @@ def eligible(channel: dict) -> bool:
 
 
 def build_post(listings: list[dict[str, str]], service: str, today: dt.date) -> str:
-    picks = listings[:3]
+    if service == "linkedin":
+        return (
+            "CONNECT YOUR SCHOOL WITH SOUTH AFRICAN EDUCATORS.\n\n"
+            "Bershley is a dedicated place for schools and education employers to share teaching and support vacancies, "
+            "and for educators to find opportunities with application details in one place.\n\n"
+            "🏫 Hiring? Submit your vacancy through Bershley: https://bershleygroup.online/schools.html\n"
+            "📚 Looking for your next role? Browse current vacancies: https://bershleygroup.online/vacancies.html\n\n"
+            "Bershley Group | South African education opportunities, all in one place."
+        )
+    picks = select_featured_listings(listings)
     if picks:
         rows = []
-        for item in picks:
+        for index, item in enumerate(picks):
             employer = item.get("school") or item.get("employer") or "Employer not stated"
-            row = f"• {item['title']} — {employer}; listed close {item['_close']}"
+            category = " [Departmental Head]" if index >= 10 else ""
+            row = f"{index + 1}.{category} {item['title']} — {employer}; closes {item['_close']}"
             rows.append(row)
-        opening = "Teaching and education support opportunities listed on Bershley:"
+        teaching_count = min(10, len(picks))
+        head_count = max(0, len(picks) - teaching_count)
+        opening = f"South African teaching vacancies across multiple subjects: {teaching_count} teaching posts plus up to {head_count} Departmental Head posts."
         body = "\n".join(rows)
     else:
         opening = "Schools and education employers can list teaching and education support vacancies with Bershley for free."
         body = "Share accurate role details, application instructions, and a closing date so South African candidates can find the opportunity."
-    tag = "facebook" if service == "facebook" else "linkedin"
+    tag = "facebook"
     link = f"https://bershleygroup.online/vacancies.html?utm_source={tag}&utm_medium=social&utm_campaign=daily_{today.isoformat()}"
     return f"{opening}\n\n{body}\n\nView roles and application details on Bershley: {link}\n\nConfirm vacancy details and deadlines with the employer."
 

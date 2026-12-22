@@ -62,8 +62,67 @@ def bershley_vacancy_page(item: dict[str, str]) -> str:
     return "https://bershleygroup.online/vacancies.html"
 
 
+def _is_departmental_head(item: dict[str, str]) -> bool:
+    text = " ".join(item.get(key, "") for key in ("title", "subject", "type"))
+    return bool(re.search(r"\bdepartmental\s+head\b", text, re.IGNORECASE))
+
+
+def _is_classroom_role(item: dict[str, str]) -> bool:
+    title = item.get("title", "")
+    text = " ".join(item.get(key, "") for key in ("title", "subject", "phase", "type"))
+    if _is_departmental_head(item):
+        return False
+    if re.search(r"\b(deputy|principal|head\s+of|headmaster|headmistress|coach|intern|internship|admissions|driver|secretary|therapist|psychologist|nurse)\b", text, re.IGNORECASE):
+        return False
+    return bool(re.search(r"\b(teacher|educator|teaching)\b", title, re.IGNORECASE))
+
+
+def _subject_tokens(item: dict[str, str]) -> set[str]:
+    value = item.get("subject", "") or item.get("title", "")
+    parts = re.split(r"[,|;/&]+", value.casefold())
+    ignored = {"teacher", "educator", "teaching", "grade", "grades", "phase", "post", "all subjects"}
+    return {" ".join(part.split()) for part in parts if part.strip() and part.strip() not in ignored}
+
+
+def select_featured_listings(listings: list[dict[str, str]], classroom_count: int = 10, head_count: int = 2) -> list[dict[str, str]]:
+    """Pick varied classroom roles first, then up to two explicit DH adverts."""
+    ordered = sorted(listings, key=lambda row: (row["_close"], row["title"].casefold()))
+    classroom = [item for item in ordered if _is_classroom_role(item)]
+    heads = [item for item in ordered if _is_departmental_head(item)]
+
+    selected: list[dict[str, str]] = []
+    covered_subjects: set[str] = set()
+    while classroom and len(selected) < classroom_count:
+        best = max(
+            classroom,
+            key=lambda item: (
+                len(_subject_tokens(item) - covered_subjects),
+                -len(item["_close"]),
+                item["title"].casefold(),
+            ),
+        )
+        selected.append(best)
+        covered_subjects.update(_subject_tokens(best))
+        classroom.remove(best)
+
+    selected_heads: list[dict[str, str]] = []
+    while heads and len(selected_heads) < head_count:
+        best = max(
+            heads,
+            key=lambda item: (
+                len(_subject_tokens(item) - covered_subjects),
+                -len(item["_close"]),
+                item["title"].casefold(),
+            ),
+        )
+        selected_heads.append(best)
+        covered_subjects.update(_subject_tokens(best))
+        heads.remove(best)
+    return selected + selected_heads
+
+
 def render(today: dt.date, listings: list[dict[str, str]]) -> str:
-    picks = listings[:12]
+    picks = select_featured_listings(listings)
     date_text = f"{today.day} {today.strftime('%B %Y')}"
     lines = [
         f"# Bershley daily content package — {date_text}",
@@ -84,8 +143,8 @@ def render(today: dt.date, listings: list[dict[str, str]]) -> str:
             employer = item.get("school") or item.get("employer") or "Employer not stated"
             area = item.get("area") or item.get("addr") or "Location not stated"
             lines.append(f'- **{markdown_escape(item["title"])}** — {markdown_escape(employer)}; {markdown_escape(area)}; listed close {item["_close"]}. [View on Bershley]({bershley_vacancy_page(item)})')
-        lines += ["", "## Facebook", "", f"Looking for an education role? Bershley has {len(picks)} dated listing(s) in this roundup. Open each vacancy on Bershley for its details and application instructions, and confirm details with the employer.", ""]
-        lines += [f'- {markdown_escape(item["title"])} — {markdown_escape(item.get("school") or item.get("employer") or "Employer not stated")}; closes {item["_close"]}: {bershley_vacancy_page(item)}' for item in picks[:6]]
+        lines += ["", "## Facebook", "", f"Looking for an education role? Bershley has {len(picks)} dated listings across several subjects. Open each vacancy on Bershley for details and application instructions, and confirm details with the employer.", ""]
+        lines += [f'- {markdown_escape(item["title"])} — {markdown_escape(item.get("school") or item.get("employer") or "Employer not stated")}; closes {item["_close"]}: {bershley_vacancy_page(item)}' for item in picks]
         featured_text = "; ".join(
             f"{markdown_escape(item['title'])} ({markdown_escape(item.get('school') or item.get('employer') or 'employer not stated')}, closes {item['_close']})"
             for item in picks[:3]
