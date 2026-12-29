@@ -16,10 +16,13 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Generate today's package
+        env:
+          TZ: Africa/Johannesburg
         run: python3 marketing/generate_package.py
 
-      - name: Schedule posts to eligible Buffer channels
+      - name: Publish daily vacancy roundups to Buffer
         env:
+          TZ: Africa/Johannesburg
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: python3 marketing/publish_buffer.py
 

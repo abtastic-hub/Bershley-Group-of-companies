@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Queue one factual daily post on eligible business channels in Buffer."""
+"""Publish a verified daily vacancy roundup to connected Buffer channels."""
 
 from __future__ import annotations
 
 import datetime as dt
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
 
-from generate_package import ROOT, load_listings, select_featured_listings
+from generate_package import ROOT, _is_departmental_head, load_listings, select_featured_listings
 
 API_URL = "https://api.buffer.com"
 STATE_FILE = ROOT / "marketing" / "published.json"
@@ -49,44 +50,75 @@ def eligible(channel: dict) -> bool:
     service = str(channel.get("service", "")).lower()
     kind = str(channel.get("type", "")).lower()
     if service == "facebook":
-        return kind in {"page", "facebook_page", "group", "facebook_group"}
+        # Publish to Bershley's own Page. Do not publish directly to groups
+        # that Bershley does not own or administer.
+        return kind in {"page", "facebook_page"}
     if service == "linkedin":
-        return kind in {"organization", "company", "page", "linkedin_page"}
-    # Image/video assets are required for Instagram, TikTok, and Shorts. X was
-    # not part of the selected channel plan, so neither is queued automatically.
+        return kind in {"profile", "user", "linkedin_profile", "organization", "company", "page", "linkedin_page"}
+    if service == "twitter":
+        return kind in {"profile", "account", "twitter_profile"}
     return False
 
 
-def build_post(listings: list[dict[str, str]], service: str, today: dt.date) -> str:
-    if service == "linkedin":
-        return (
-            "WHEN EVERY OPPORTUNITY MATTERS.\n\n"
-            "Picture a teacher staying late to prepare tomorrow’s lessons, then checking vacancies on the ride home and weighing every expense. "
-            "Across town, a school is searching for the right person to support its learners.\n\n"
-            "With South Africa’s official unemployment rate at 33.7% in Q3 2026 (Stats SA), finding a clear path to a genuine opportunity can feel heavy. "
-            "Bershley brings education vacancies and application details together, helping schools share roles and educators find the information they need to apply.\n\n"
-            "🏫 Hiring? Submit your vacancy: https://bershleygroup.online/schools.html\n"
-            "📚 Looking for a role? Browse vacancies: https://bershleygroup.online/vacancies.html\n\n"
-            "Bershley Group | Helping South African education opportunities get found."
-        )
-    picks = select_featured_listings(listings)
+def domestic_listings(listings: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Exclude known non-South-African locations from the daily roundup."""
+    outside_south_africa = re.compile(r"\b(mauritius|namibia|botswana|lesotho|eswatini|zimbabwe)\b", re.I)
+    return [
+        item for item in listings
+        if not outside_south_africa.search(" ".join(item.get(key, "") for key in ("area", "addr", "school", "employer")))
+    ]
+
+
+def listing_line(item: dict[str, str], number: int, head: bool) -> str:
+    employer = item.get("school") or item.get("employer") or "Employer not stated"
+    place = item.get("area") or item.get("addr") or "South Africa"
+    label = "Departmental Head: " if head else ""
+    return f"{number}. {label}{item['title']} — {employer} ({place}); closes {item['_close']}"
+
+
+def build_post(listings: list[dict[str, str]], service: str, today: dt.date) -> tuple[str, str]:
+    picks = select_featured_listings(domestic_listings(listings))
+    head_indexes = {index for index, item in enumerate(picks) if _is_departmental_head(item)}
+    head_count = len(head_indexes)
+    teacher_count = len(picks) - head_count
     if picks:
-        rows = []
-        for index, item in enumerate(picks):
-            employer = item.get("school") or item.get("employer") or "Employer not stated"
-            category = " [Departmental Head]" if index >= 10 else ""
-            row = f"{index + 1}.{category} {item['title']} — {employer}; closes {item['_close']}"
-            rows.append(row)
-        teaching_count = min(10, len(picks))
-        head_count = max(0, len(picks) - teaching_count)
-        opening = f"South African teaching vacancies across multiple subjects: {teaching_count} teaching posts plus up to {head_count} Departmental Head posts."
-        body = "\n".join(rows)
+        rows = [listing_line(item, index + 1, index in head_indexes) for index, item in enumerate(picks)]
+        opening = f"{len(picks)} current education vacancies listed on Bershley across South Africa: "
+        if head_count:
+            opening += f"{teacher_count} teaching roles and {head_count} Departmental Head roles."
+        else:
+            opening += "across several phases and subjects."
+        details = "\n".join(rows)
     else:
-        opening = "Schools and education employers can list teaching and education support vacancies with Bershley for free."
-        body = "Share accurate role details, application instructions, and a closing date so South African candidates can find the opportunity."
-    tag = "facebook"
-    link = f"https://bershleygroup.online/vacancies.html?utm_source={tag}&utm_medium=social&utm_campaign=daily_{today.isoformat()}"
-    return f"{opening}\n\n{body}\n\nView roles and application details on Bershley: {link}\n\nConfirm vacancy details and deadlines with the employer."
+        opening = "No current, unexpired teaching vacancies are available in today's Bershley listing data."
+        details = "Check the site for new opportunities and confirm each advert with the employer."
+
+    link = f"https://bershleygroup.online/vacancies.html?utm_source={service}&utm_medium=social&utm_campaign=daily_{today.isoformat()}"
+    tail = f"\n\nBrowse all current roles on Bershley: {link}\nConfirm each vacancy and closing date with the employer."
+    if service == "twitter":
+        # Keep each X reply below the standard character limit while listing
+        # the selected vacancies instead of putting a long list in one post.
+        intro = f"{opening}\nCurrent roles and closing dates: {link} #TeacherJobsSA #EducationJobs"
+        thread = [intro]
+        chunk = ""
+        for index, item in enumerate(picks):
+            employer = (item.get("school") or item.get("employer") or "Employer not stated")[:40]
+            title = item["title"][:120]
+            label = "Departmental Head: " if index in head_indexes else ""
+            line = f"{label}{title} — {employer}; closes {item['_close']}"
+            if chunk and len(chunk) + len(line) + 1 > 250:
+                thread.append(chunk)
+                chunk = line
+            else:
+                chunk = f"{chunk}\n{line}" if chunk else line
+        if chunk:
+            thread.append(chunk)
+        if not rows:
+            thread.append(details)
+        return intro, json.dumps(thread, ensure_ascii=False)
+
+    text = f"{opening}\n\n{details}{tail}"
+    return text, ""
 
 
 def read_state() -> dict:
@@ -99,8 +131,8 @@ def read_state() -> dict:
 def main() -> int:
     api_key = os.environ.get("BUFFER_API_KEY", "").strip()
     if not api_key:
-        print("BUFFER_API_KEY is not configured; prepared the content package only.")
-        return 0
+        print("BUFFER_API_KEY is required for daily publishing. Add it as a GitHub Actions repository secret; no posts were published.", file=sys.stderr)
+        return 1
 
     today = dt.datetime.now().astimezone().date()
     day_key = today.isoformat()
@@ -116,34 +148,29 @@ def main() -> int:
     organization_id = organization["id"]
     channel_query = (
         "query { channels(input: { organizationId: " + gql_string(organization_id) +
-        " }) { id name displayName service type isQueuePaused hasActiveMemberDevice } }"
+        " }) { id name displayName service type isQueuePaused isDisconnected isLocked } }"
     )
     channels = graphql(api_key, channel_query).get("channels", [])
     listings = load_listings(today)
     queued = 0
     for channel in channels:
-        if not eligible(channel) or channel.get("isQueuePaused"):
+        if not eligible(channel) or channel.get("isQueuePaused") or channel.get("isDisconnected") or channel.get("isLocked"):
             continue
         channel_id = channel["id"]
         if state[day_key].get(channel_id):
             print(f"Already queued for {channel.get('name', channel_id)} today; skipping duplicate.")
             continue
         service = str(channel.get("service", "")).lower()
-        kind = str(channel.get("type", "")).lower()
-        is_facebook_group = service == "facebook" and kind in {"group", "facebook_group"}
-        if is_facebook_group and not channel.get("hasActiveMemberDevice"):
-            print(
-                f"Skipping Facebook group {channel.get('name', channel_id)}: "
-                "enable Buffer mobile notifications to schedule its reminder."
-            )
-            continue
-        text = build_post(listings, service, today)
+        text, thread_json = build_post(listings, service, today)
         metadata = ", metadata: { facebook: { type: post } }" if service == "facebook" else ""
-        scheduling_type = "notification" if is_facebook_group else "automatic"
+        if service == "twitter" and thread_json:
+            thread = json.loads(thread_json)
+            thread_entries = " ".join("{ text: " + gql_string(part) + " }" for part in thread)
+            metadata = ", metadata: { twitter: { thread: [ " + thread_entries + " ] } }"
         mutation = (
             "mutation { createPost(input: { text: " + gql_string(text) +
             ", channelId: " + gql_string(channel_id) +
-            f", schedulingType: {scheduling_type}, mode: addToQueue" + metadata + " }) { "
+            ", schedulingType: automatic, mode: addToQueue" + metadata + " }) { "
             "... on PostActionSuccess { __typename post { id } } "
             "... on MutationError { __typename message } } }"
         )

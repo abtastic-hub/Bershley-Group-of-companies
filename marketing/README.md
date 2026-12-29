@@ -50,7 +50,9 @@ Track weekly: qualified site sessions, vacancy detail opens, application-link cl
 
 ## Connections needed for hands-off publishing
 
-The GitHub workflow can prepare content without credentials. To publish text posts through Buffer, add the Buffer API key as a GitHub Actions secret named `BUFFER_API_KEY`. The publisher queues posts only to Facebook Pages and LinkedIn Pages. It skips personal LinkedIn profiles and X because they were not part of the selected business channel plan. Instagram, TikTok, and YouTube Shorts need a supported image or video asset before this text-only workflow can publish there. Email and WhatsApp still need separate opt-in-capable services. Store credentials in the service's secret manager; never commit tokens to this repository.
+The GitHub Actions workflow runs every day at 08:00 South Africa time. Add a Buffer API key as the GitHub Actions repository secret `BUFFER_API_KEY` for publishing. It publishes a vacancy roundup to connected X profiles, LinkedIn profiles or pages, and Bershley's Facebook Page. X receives a thread so the daily roundup can include the selected listings without exceeding its post-length limit. The workflow does not post directly to third-party Facebook groups. It skips disconnected or paused channels and avoids duplicate posts if the workflow is rerun on the same South African date. Other channels need their own supported content format and connection before they can be included.
+
+The workflow creates factual text roundups from dated site listings. Image and video generation is not part of this free workflow. Never commit API tokens to this repository.
 
 ## First month cadence
 
