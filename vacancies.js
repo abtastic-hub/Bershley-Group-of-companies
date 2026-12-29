@@ -2463,14 +2463,28 @@ window.provinceOf = function(v){
   return "";
 };
 
+// ====== VACANCY COUNT AND EXPIRY RULE (shared with province pages) ======
+window.bershleyVacancyDay = function(){
+  const p = new Intl.DateTimeFormat("en-CA", {timeZone:"Africa/Johannesburg", year:"numeric", month:"2-digit", day:"2-digit"}).formatToParts(new Date());
+  const get = type => p.find(x => x.type === type).value;
+  return get("year") + "-" + get("month") + "-" + get("day");
+};
+window.bershleyVacancyIsActive = function(v, day){
+  if (!v.closing) return true; // Retain the site's existing undated-listing policy.
+  const s = String(v.closing);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const t = new Date(s + "T00:00:00Z");
+  return !isNaN(t.valueOf()) && t.toISOString().slice(0,10) === s && s >= (day || window.bershleyVacancyDay());
+};
+
 // ====== RENDERING (only runs on the vacancies page) ======
 (function(){
   const list = document.getElementById("vacList");
   if (!list) return;
 
   // Auto-hide expired vacancies (keeps them visible up to and including their closing date)
-  const today = new Date(); today.setHours(0,0,0,0);
-  const activeVacancies = vacancies.filter(v => !v.closing || new Date(v.closing + "T23:59:59") >= today);
+  const today = window.bershleyVacancyDay();
+  const activeVacancies = vacancies.filter(v => window.bershleyVacancyIsActive(v, today));
 
   const areaSel = document.getElementById("area");
   [...new Set(activeVacancies.map(v => v.area))].sort().forEach(a => areaSel.add(new Option(a, a)));

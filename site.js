@@ -80,20 +80,20 @@ if ("IntersectionObserver" in window) {
 // Safety net: never leave content invisible — reveal everything shortly after load
 setTimeout(() => revealEls.forEach(el => el.classList.add("in")), 2500);
 
-// Live vacancy counter on the welcome page; match the vacancy pages' expiry rule.
+// Live teaching-vacancy counter from the same published feed (with daily expiry).
 (function () {
-  var el = document.getElementById("liveStat");
+  const el = document.getElementById("liveStat");
   if (!el) return;
-  var tag = document.querySelector('script[src*="site.js"]');
-  var v = tag && tag.src.match(/v=(\d+)/) ? ("?v=" + tag.src.match(/v=(\d+)/)[1]) : "";
-  fetch("vacancies.js" + v).then(function (r) { return r.text(); }).then(function (t) {
-    var n = 0;
-    var today = new Date();
-    t.split(/\r?\n/).forEach(function (line) {
-      if (!/^\s*\{\s*title:\s*"/.test(line)) return;
-      var closing = line.match(/closing:"(\d{4}-\d{2}-\d{2})"/);
-      if (!closing || new Date(closing[1] + "T23:59:59") >= today) n++;
-    });
-    if (n > 0) el.textContent = n.toLocaleString("en-ZA");
-  }).catch(function () {});
+  const p = new Intl.DateTimeFormat("en-CA", {timeZone:"Africa/Johannesburg",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+  const get = type => p.find(x => x.type === type).value;
+  const today = get("year") + "-" + get("month") + "-" + get("day");
+  fetch("vacancy-counts.json", {cache:"no-store"}).then(r => {
+    if (!r.ok) throw new Error("Count feed unavailable");
+    return r.json();
+  }).then(data => {
+    if (!Number.isInteger(data.undated) || !data.closingDates) return;
+    const n = Object.entries(data.closingDates).reduce((sum,[day,count]) =>
+      day >= today && Number.isInteger(count) ? sum + count : sum, data.undated);
+    el.textContent = n.toLocaleString("en-ZA");
+  }).catch(() => {}); // Keep the published HTML fallback if the request fails.
 })();

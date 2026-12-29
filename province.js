@@ -9,9 +9,9 @@
   const WANUM = "27665558793";
   const waLink = t => `https://wa.me/${WANUM}?text=${encodeURIComponent(t)}`;
   const fmt = iso => { const d = new Date(iso + "T12:00:00"); return d.toLocaleDateString("en-ZA", {day:"numeric", month:"short", year:"numeric"}); };
-  const today = new Date(); today.setHours(0,0,0,0);
+  const today = window.bershleyVacancyDay();
   const inProvince = v => (window.provinceOf ? window.provinceOf(v) === PROVINCE : (v.area || "").includes(PROVINCE));
-  const active = vacancies.filter(v => inProvince(v) && (!v.closing || new Date(v.closing + "T23:59:59") >= today));
+  const active = vacancies.filter(v => inProvince(v) && window.bershleyVacancyIsActive(v, today));
 
   // Filters
   const searchEl = document.getElementById("pvSearch");
@@ -49,9 +49,21 @@
   }
   [searchEl, phaseSel, typeSel].forEach(el => el.addEventListener("input", render));
   render();
-  // Keep the headline count honest as posts expire/arrive
-  var h1 = document.querySelector("section h1");
-  if (h1 && active.length) h1.innerHTML = h1.innerHTML.replace(/\d+[+]?/, String(active.length));
+  // Live provincial count and search/share metadata; use exactly the rendered list.
+  const n = active.length, post = n === 1 ? "post" : "posts";
+  const total = document.getElementById("provinceTotal");
+  const label = document.getElementById("provincePostLabel");
+  if (total) total.textContent = n.toLocaleString("en-ZA");
+  if (label) label.textContent = "live " + post;
+  document.title = `Teaching Vacancies in ${PROVINCE} (${n} ${post}) — South Africa | Bershley Group`;
+  const setMeta = (selector, content) => {
+    const node = document.querySelector(selector);
+    if (node) node.setAttribute("content", content);
+  };
+  setMeta('meta[property="og:title"]', `Teaching Vacancies in ${PROVINCE} (${n} ${post}) | Bershley Group`);
+  const noun = n === 1 ? "teacher vacancy" : "teacher vacancies";
+  setMeta('meta[name="description"]', `${n} ${noun} in ${PROVINCE}, South Africa, updated every 6 hours. View full post details and application instructions.`);
+  setMeta('meta[property="og:description"]', `${n} ${noun} in ${PROVINCE}, updated every 6 hours. Full post details on-site.`);
 
   // Full-post modal
   const modal = document.getElementById("postModal");
