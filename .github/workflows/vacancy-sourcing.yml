@@ -7,6 +7,8 @@ on:
     paths:
       - "expand_vacancies.py"
       - "priority_sources.py"
+      - "sync_vacancy_counts.py"
+      - "vacancies.js"
       - ".github/workflows/vacancy-sourcing.yml"
 permissions:
   contents: write
@@ -19,28 +21,51 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Synchronize counts for the currently published feed
+        env:
+          TZ: Africa/Johannesburg
+        run: |
+          python sync_vacancy_counts.py
+          python sync_vacancy_counts.py --check
+          node --check vacancies.js
+          node --check province.js
+          node --check site.js
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- vacancies.js province.js site.js index.html vacancies.html vacancies-*.html vacancy-counts.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Synchronize live website vacancy counts"
+            git push
+          fi
       - name: Install parser dependencies
         run: python -m pip install "lxml>=5,<7" "pdfplumber>=0.11,<0.12"
       - name: Validate source parsers
         run: python priority_sources.py --self-test
-      - name: Collect current vacancies and validate feed
+      - name: Collect current vacancies and synchronize every count
         env:
           TZ: Africa/Johannesburg
         run: |
           python priority_sources.py
+          python sync_vacancy_counts.py
+          python sync_vacancy_counts.py --check
           node --check vacancies.js
+          node --check province.js
+          node --check site.js
           git diff --check
-      - name: Publish only validated changes
+      - name: Publish verified vacancies and their counts together
         run: |
-          if git diff --quiet -- vacancies.js; then
-            echo "No new verified vacancies to publish."
+          git add -- vacancies.js province.js site.js index.html vacancies.html vacancies-*.html vacancy-counts.json
+          if git diff --cached --quiet; then
+            echo "No new verified vacancies or count changes to publish."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add vacancies.js
-          git commit -m "Expand verified provincial teaching vacancies"
+          git commit -m "Publish verified teaching vacancies with synchronized counts"
           git push
