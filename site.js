@@ -1,5 +1,54 @@
 // Shared site behaviour: WhatsApp links, header, menu, theme, year, reveal animations
 
+// Google Analytics runs only after a visitor accepts the analytics choice.
+(function () {
+  const MEASUREMENT_ID = "G-L3L6KY6052";
+  const CONSENT_KEY = "bershley-analytics-consent";
+  function loadAnalytics() {
+    if (window.__bershleyAnalyticsLoaded) return;
+    window.__bershleyAnalyticsLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", MEASUREMENT_ID);
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + MEASUREMENT_ID;
+    document.head.appendChild(script);
+  }
+  function setChoice(choice) {
+    try { localStorage.setItem(CONSENT_KEY, choice); } catch (e) {}
+    if (choice === "accepted") loadAnalytics();
+    const notice = document.getElementById("analyticsNotice");
+    if (notice) notice.remove();
+  }
+  function showNotice() {
+    if (choice) return;
+    const notice = document.createElement("aside");
+    notice.id = "analyticsNotice";
+    notice.setAttribute("aria-label", "Analytics privacy choices");
+    notice.style.cssText = "position:fixed;z-index:10000;left:16px;right:16px;bottom:16px;max-width:760px;margin:auto;padding:16px 18px;background:#18181b;color:#fff;border:1px solid #52525b;border-radius:12px;box-shadow:0 8px 32px #0006;font:14px/1.5 system-ui,sans-serif";
+    notice.innerHTML = '<p style="margin:0 0 12px">We use Google Analytics to understand how people use Bershley Group and improve the site. It uses cookies and collects usage and device information. Read our <a href="terms.html#analytics-privacy" style="color:#fbbf24">privacy details</a>. You can accept or decline analytics.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" data-analytics-choice="accepted" style="padding:9px 14px;border:0;border-radius:7px;background:#fbbf24;color:#18181b;font-weight:700;cursor:pointer">Accept analytics</button><button type="button" data-analytics-choice="declined" style="padding:9px 14px;border:1px solid #a1a1aa;border-radius:7px;background:transparent;color:#fff;cursor:pointer">Decline</button></div>';
+    notice.querySelectorAll("[data-analytics-choice]").forEach(button => {
+      button.addEventListener("click", () => setChoice(button.dataset.analyticsChoice));
+    });
+    document.body.appendChild(notice);
+  }
+  let choice = null;
+  try { choice = localStorage.getItem(CONSENT_KEY); } catch (e) {}
+  if (choice === "accepted") loadAnalytics();
+  else if (!choice) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showNotice, {once:true});
+    else showNotice();
+  }
+  window.BershleyAnalytics = {
+    resetChoice: function () {
+      try { localStorage.removeItem(CONSENT_KEY); } catch (e) {}
+      location.reload();
+    }
+  };
+})();
+
 // Light/dark theme — follows the device setting automatically; the header button is a manual override.
 // The inline <head> script on each page sets <html data-theme> before first paint to avoid a flash.
 const THEME_KEY = "bershley-theme";
