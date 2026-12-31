@@ -211,8 +211,6 @@ footer{border-top:1px solid var(--border);padding:48px 0;font-family:"Space Grot
 .firecracker-orange{bottom:16%;right:27%;color:#ff9b67;animation-delay:-6.1s}
 @keyframes firecracker-burst{0%,5%,100%{opacity:0;transform:scale(.12) rotate(0deg)}8%{opacity:.45;transform:scale(.75) rotate(14deg)}13%{opacity:.22;transform:scale(1.1) rotate(28deg)}22%{opacity:0;transform:scale(1.3) rotate(40deg)}}
 @media(max-width:600px){.firecracker{width:48px;height:48px}.firecracker::before{-webkit-mask:radial-gradient(circle,transparent 0 4px,#000 6px 17px,transparent 24px);mask:radial-gradient(circle,transparent 0 4px,#000 6px 17px,transparent 24px)}.firecracker-gold{top:21%;left:8%}.firecracker-green{top:41%;right:7%}.firecracker-blue{bottom:26%;left:16%}.firecracker-orange{bottom:13%;right:12%}}
-@media(prefers-reduced-motion:reduce){.firecracker-layer{display:none}.firecracker{animation:none}}
-
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 
