@@ -34,7 +34,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <meta name="theme-color" content="#09090b" />
   <script>try{var t=localStorage.getItem("bershley-theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6682255909766373" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -70,6 +70,21 @@
       <a href="vacancies.html" class="btn btn-light">Browse Vacancies &rarr;</a>
       <a href="ea.html" class="btn btn-outline">EA Vacancies</a>
     </div>
+    <aside class="new-year" id="newYear" aria-label="New Year countdown">
+      <span class="new-year-spark" aria-hidden="true">✦</span>
+      <div class="new-year-copy">
+        <span class="new-year-kicker tech">A fresh year. New possibilities.</span>
+        <h2 id="newYearHeading">Counting down to <span>2027</span></h2>
+        <p id="newYearMessage">Here’s to new beginnings, brighter classrooms, and opportunities worth celebrating.</p>
+      </div>
+      <div class="countdown" id="countdown" aria-label="Time until New Year in South Africa">
+        <div class="countdown-unit"><strong id="countDays">00</strong><span>days</span></div>
+        <div class="countdown-unit"><strong id="countHours">00</strong><span>hours</span></div>
+        <div class="countdown-unit"><strong id="countMinutes">00</strong><span>mins</span></div>
+        <div class="countdown-unit"><strong id="countSeconds">00</strong><span>secs</span></div>
+      </div>
+      <span class="new-year-spark new-year-spark-two" aria-hidden="true">✧</span>
+    </aside>
     <div class="stats tech">
       <div class="stat"><b id="liveStat" style="color:var(--green)">2,380</b><span class="muted">Current teaching posts across South Africa</span></div>
       <div class="stat"><b style="color:var(--yellow)">All Phases</b><span class="muted">Foundation to FET</span></div>
@@ -78,6 +93,32 @@
     </div>
   </div>
 </section>
+
+<script>
+(function(){
+  const banner=document.getElementById("newYear");
+  const heading=document.getElementById("newYearHeading");
+  const message=document.getElementById("newYearMessage");
+  const timer=document.getElementById("countdown");
+  const target=new Date("2027-01-01T00:00:00+02:00").getTime();
+  const hideAfter=new Date("2027-01-08T00:00:00+02:00").getTime();
+  const ids=["countDays","countHours","countMinutes","countSeconds"].map(id=>document.getElementById(id));
+  function tick(){
+    const remaining=target-Date.now();
+    if(remaining<=0){
+      timer.hidden=true;
+      heading.innerHTML="Happy New Year, <span>2027!</span>";
+      message.textContent="Wishing you a year of fresh starts, meaningful work, and new opportunities.";
+      if(Date.now()>=hideAfter) banner.hidden=true;
+      return;
+    }
+    const values=[Math.floor(remaining/86400000),Math.floor(remaining/3600000)%24,Math.floor(remaining/60000)%60,Math.floor(remaining/1000)%60];
+    ids.forEach((el,index)=>el.textContent=String(values[index]).padStart(2,"0"));
+  }
+  tick();
+  setInterval(tick,1000);
+})();
+</script>
 
 <!-- EXPLORE -->
 <section id="explore">

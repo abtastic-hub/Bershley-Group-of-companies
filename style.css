@@ -103,10 +103,28 @@ header.scrolled{background:var(--header-bg);backdrop-filter:blur(14px);-webkit-b
 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(242,98,7,.7);animation:pulse 2s infinite;flex:none}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(242,98,7,0)}100%{box-shadow:0 0 0 0 rgba(242,98,7,0)}}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.new-year{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:28px;max-width:900px;margin-top:34px;padding:24px 30px;border:1px solid rgba(255,196,155,.3);border-radius:18px;overflow:hidden;background:radial-gradient(circle at 88% 10%,rgba(255,196,155,.16),transparent 28%),linear-gradient(115deg,rgba(242,98,7,.13),rgba(61,77,183,.12) 56%,rgba(43,221,110,.08));box-shadow:0 18px 55px rgba(0,0,0,.12)}
+.new-year::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;background-image:radial-gradient(circle at 12% 22%,#ffc49b 0 1px,transparent 2px),radial-gradient(circle at 76% 75%,#fff 0 1px,transparent 2px),radial-gradient(circle at 40% 88%,#8bd5ff 0 1px,transparent 2px);background-size:54px 54px,72px 72px,88px 88px;pointer-events:none}
+.new-year-copy{min-width:0}
+.new-year-kicker{display:block;margin-bottom:7px;color:#ffc49b;font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.new-year h2{margin:0;font-size:clamp(1.25rem,2.5vw,1.8rem);letter-spacing:-.035em}
+.new-year h2 span{background:linear-gradient(100deg,#ffc49b,#ffd976 55%,#9fe9bb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.new-year p{max-width:440px;margin-top:7px;color:var(--muted);font-family:"Space Grotesk",sans-serif;font-size:.84rem;line-height:1.5}
+.countdown{display:flex;flex:none;gap:9px}
+.countdown-unit{display:grid;min-width:57px;padding:10px 8px;text-align:center;border:1px solid rgba(255,255,255,.12);border-radius:11px;background:rgba(12,13,22,.28);backdrop-filter:blur(8px)}
+.countdown-unit strong{font-family:"Space Grotesk",sans-serif;font-size:1.45rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--fg)}
+.countdown-unit span{margin-top:4px;color:var(--muted);font-size:.58rem;letter-spacing:.11em;text-transform:uppercase}
+.new-year-spark{position:absolute;top:17px;right:20px;color:#ffd976;font-size:1rem;animation:new-year-twinkle 2.6s ease-in-out infinite}
+.new-year-spark-two{top:auto;right:42%;bottom:16px;color:#9fe9bb;font-size:.8rem;animation-delay:.8s}
+@keyframes new-year-twinkle{50%{opacity:.4;transform:scale(.75) rotate(35deg)}}
+.new-year[hidden],.countdown[hidden]{display:none}
+.new-year:focus-within{outline:2px solid var(--accent);outline-offset:4px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:56px;max-width:820px}
 .stat{background:var(--stat-bg);border:1px solid var(--border);border-radius:12px;padding:18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .25s,transform .25s}
 .stat:hover{border-color:var(--border-strong);transform:translateY(-2px)}
 .stat b{display:block;font-size:1.5rem;font-weight:900}
+@media(max-width:700px){.new-year{align-items:flex-start;flex-direction:column;gap:17px;padding:21px 20px}.countdown{width:100%;gap:7px}.countdown-unit{flex:1;min-width:0;padding:9px 5px}.countdown-unit strong{font-size:1.25rem}.new-year-spark-two{right:24px;bottom:15px}}
+@media(prefers-reduced-motion:reduce){.new-year-spark{animation:none}}
 
 /* Cards / grid */
 .grid{display:grid;gap:24px}
