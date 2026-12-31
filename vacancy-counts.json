@@ -37,7 +37,7 @@
   "provinces": {
     "Eastern Cape": 4,
     "Free State": 4,
-    "Gauteng": 105,
+    "Gauteng": 106,
     "KwaZulu-Natal": 15,
     "Limpopo": 248,
     "Mpumalanga": 1470,
@@ -45,7 +45,7 @@
     "Northern Cape": 2,
     "Western Cape": 512
   },
-  "total": 2379,
+  "total": 2380,
   "unassigned": 16,
-  "undated": 36
+  "undated": 37
 }
