@@ -27,6 +27,15 @@ sysLight.addEventListener("change", e => {
 const WA = "27665558793";
 const waLink = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
 
+// Light, decorative firecracker bursts across every page.
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const layer = document.createElement("div");
+  layer.className = "firecracker-layer";
+  layer.setAttribute("aria-hidden", "true");
+  layer.innerHTML = '<i class="firecracker firecracker-gold"></i><i class="firecracker firecracker-green"></i><i class="firecracker firecracker-blue"></i><i class="firecracker firecracker-orange"></i>';
+  document.body.appendChild(layer);
+}
+
 // WhatsApp deep links
 document.querySelectorAll("[data-wa]").forEach(el => {
   el.href = waLink(el.dataset.wa); el.target = "_blank"; el.rel = "noopener";
