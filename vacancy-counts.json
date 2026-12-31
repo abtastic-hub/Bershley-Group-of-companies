@@ -1,7 +1,6 @@
 {
-  "asOf": "2026-12-30",
+  "asOf": "2026-12-31",
   "closingDates": {
-    "2026-12-30": 3,
     "2026-12-31": 43,
     "2027-01-01": 6,
     "2027-01-02": 2,
@@ -38,15 +37,15 @@
   "provinces": {
     "Eastern Cape": 4,
     "Free State": 4,
-    "Gauteng": 106,
+    "Gauteng": 105,
     "KwaZulu-Natal": 15,
-    "Limpopo": 249,
+    "Limpopo": 248,
     "Mpumalanga": 1470,
     "North West": 3,
     "Northern Cape": 2,
     "Western Cape": 512
   },
-  "total": 2382,
-  "unassigned": 17,
+  "total": 2379,
+  "unassigned": 16,
   "undated": 36
 }
