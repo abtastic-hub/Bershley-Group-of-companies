@@ -185,6 +185,15 @@ def unique_integrate(existing,candidates):
     added=[]
     for r in candidates:
         if not r or not core.active(core.date(r.get("closing",""))) or not valid_role(html.unescape(r.get("title","")),html.unescape(r.get("school",""))):continue
+        # MyJobMag's Curro company feed mislabels Curro Hillcrest's Dramatic
+        # Arts vacancy as Limpopo. The same dated, exact-title employer advert
+        # is already indexed from Curro's official recruitment portal.
+        if r.get("sourceName")=="MyJobMag Education" and core.norm(r.get("school"))=="curro holdings ltd":
+            title_key=core.norm(html.unescape(r.get("title","")))
+            if any(core.norm(html.unescape(v.get("school","")))=="curro hillcrest"
+                   and core.norm(html.unescape(v.get("title","")))==title_key
+                   and v.get("closing")==r.get("closing") for v in existing):
+                continue
         identity=official_identity(r);u=core.canonical(r["url"]);k=core.school_key(r)
         # Multiple real posts share one bulletin page. The post reference, not
         # the link, distinguishes official rows; other links stay unique.
